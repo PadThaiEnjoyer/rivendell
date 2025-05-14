@@ -87,13 +87,48 @@ Scope {
             }
 
             MouseArea {
+                id: mousea
                 anchors.fill: parent
                 enabled: true
                 hoverEnabled: true
+
+                property var midx: 0
+                property var fgx: 0
                 onPositionChanged: e => {
                     var x = (e.x / parent.width - 0.5) * 2;
-                    mid.x = x * 2;
-                    fg.x = x * 5;
+                    midx = x * 2;
+                    fgx = x * 8;
+                    //midtomouse.to = x * 2;
+                    //fgtomouse.to = x * 5;
+                    //midtomouse.running = true;
+                    //fgtomouse.running = true;
+                }
+                Timer {
+                    id: tick
+                    interval: 10
+                    running: true
+                    repeat: true
+                    onTriggered: () => {
+                        var speed = 5;
+                        var t = 0.01 * speed;
+                        mid.x = (1 - t) * mid.x + t * parent.midx;
+                        fg.x = (1 - t) * fg.x + t * parent.fgx;
+                    }
+                }
+
+                onEntered: () => {
+                    tick.running = true;
+                }
+                onExited: () => {
+                    tick.running = false;
+                    tozero.running = true;
+                }
+                PropertyAnimation {
+                    id: tozero
+                    targets: [fg, mid]
+                    property: "x"
+                    to: 0
+                    duration: 400
                 }
             }
         }
