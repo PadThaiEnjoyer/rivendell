@@ -1,7 +1,7 @@
 # Deps
 
 - rofi
-- waybar
 - quickshell
-- hyprpaper
 - brightnessctl
+- kitty
+- zsh

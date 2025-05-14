@@ -1,3 +1,5 @@
+require "config.lazy"
+
 -- Use system clipboard
 vim.opt.clipboard = "unnamedplus"
 

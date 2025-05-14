@@ -1,5 +1,5 @@
-precmd() { print -rP "%B☧%b %n %~" }
-PROMPT=""
+#precmd() { print -rP "" }
+PROMPT="%B☧%b %~ "
 
 HISTFILE=~/.zsh_history
 HISTSIZE=1000
