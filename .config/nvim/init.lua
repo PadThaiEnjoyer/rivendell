@@ -1,3 +1,5 @@
+vim.g.mapleader = " "
+
 require "config.lazy"
 
 -- Use system clipboard
@@ -32,7 +34,3 @@ vim.opt.ignorecase = true
 
 -- Retain undo history
 vim.opt.undofile = true
-
--- Keybinds
-vim.g.mapleader = " "
-
