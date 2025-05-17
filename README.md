@@ -19,10 +19,12 @@
 - hyprland
 - hyprpolkitagent
 - wireplumber, pipewire, pipewire-jack, pipewire-alsa, pipewire-pulse
+- xdg-desktop-portal-hyprland, xdg-desktop-portal-gtk
 - zsh
 - hyprshot
 - hyprpicker
 - quickshell
+- upower
 - kitty
 - rofi
 - brightnessctl
