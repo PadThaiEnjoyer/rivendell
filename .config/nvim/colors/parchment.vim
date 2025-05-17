@@ -9,10 +9,10 @@ let g:colors_name = "parchment"
 
 
 " Define reusable colorvariables.
-let s:bg="#d9caaf"
-let s:bg2="#d9caaf"
-let s:bg3="#cebfa6"
-let s:bg4="#cebfa6"
+let s:bg="#f0d8b3"
+let s:bg2="#f0d8b3"
+let s:bg3="#e9D0B0"
+let s:bg4="#e9D0B0"
 let s:fg="#555555"
 let s:fg2="#afaa99"
 let s:fg3="#afaa99"

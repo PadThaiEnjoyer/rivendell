@@ -1,0 +1,44 @@
+* {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+
+  font: "GoMono Nerd Font";
+  background-color: transparent;
+  text-color: #fbf1c7;
+}
+
+window {
+  padding: 60px 0 0 0;
+  width: 400px;
+  height: 512px;
+
+  background-image: url("bg.png", width);
+  transparency: "real";
+}
+
+mainbox {
+  border: 4px;
+  border-color: #937853;
+  border-radius: 4px;
+  children: [inputbar, listview];
+}
+
+inputbar {
+  background-color: #41343B;
+  children: [entry];
+}
+entry {
+  padding: 12px;
+}
+
+listview {
+  background-image: linear-gradient(to bottom, #41343B, #332931);
+  lines: 8;
+}
+
+element {
+  padding: 12px;
+}
+
