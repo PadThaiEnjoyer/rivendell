@@ -37,8 +37,10 @@ listview {
   background-image: linear-gradient(to bottom, #41343B, #332931);
   lines: 8;
 }
-
 element {
   padding: 12px;
+}
+element selected {
+  background-color: black/20%;
 }
 
