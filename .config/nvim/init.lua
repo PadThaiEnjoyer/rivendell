@@ -6,7 +6,9 @@ require "config.lazy"
 vim.opt.clipboard = "unnamedplus"
 
 -- Aesthetic
-vim.cmd [[colorscheme parchment]]
+vim.cmd [[let g:gruvbox_material_background = 'soft']]
+vim.cmd [[colorscheme gruvbox-material]]
+vim.opt.background = "light"
 vim.opt.guicursor = ""
 vim.opt.termguicolors = true
 vim.o.winborder = "rounded"
