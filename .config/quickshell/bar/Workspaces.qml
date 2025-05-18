@@ -20,7 +20,6 @@ MouseArea {
     Layout.fillHeight: true
 
     onWheel: e => {
-        console.log("wheel'd");
         e.accepted = true;
         const step = -Math.sign(e.angleDelta.y);
         const targetWs = currentIndex + step;
@@ -94,11 +93,6 @@ MouseArea {
                     scale: parent.animActive ? 1.3 : 1
                     color: parent.animExists ? "#ffbd38" : "#3d131b"
                 }
-                // for debugging hit regions
-                //Rectangle {
-                //    anchors.fill: parent
-                //    color: "#00ff00"
-                //}
             }
         }
     }

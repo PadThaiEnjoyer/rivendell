@@ -6,10 +6,12 @@ uniform sampler2D tex;
 const vec2 res = vec2(1920.0, 1080.0);
 
 void main() {
-  vec4 c = texture2D(tex, v_texcoord);
+  vec2 uv = v_texcoord;
 
-  vec2 uv = v_texcoord.xy;
-    
+  float dist = distance(uv, vec2(0.5));
+  vec4 c = texture2D(tex, uv);
+
+
 
   // bloom
   // ------------
@@ -37,14 +39,14 @@ void main() {
   //c.rgb += bloomColor;
 
 
+
   // vignette
   // ------------
 
   const float vignette_outer_r = 1.0;
   const float vignette_inner_r = 0.3;
-  const float vignette_strength = 0.8;
+  const float vignette_strength = 0.7;
 
-  float dist = distance(uv, vec2(0.5));
   float vignette = 1.0 - smoothstep(vignette_inner_r, vignette_outer_r, dist) * vignette_strength;
   c.rgb *= vignette;
 

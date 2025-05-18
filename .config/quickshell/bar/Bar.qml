@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import QtQuick.Layouts
 import Quickshell.Wayland
+import "../mpris" as Mpris
+import "systray" as SysTray
 
 PanelWindow {
     id: root
@@ -31,7 +33,11 @@ PanelWindow {
             bar: root
         }
 
-        //SysTray {
+        SysTray.SysTray {
+            bar: root
+        }
+
+        //Mpris.Players {
         //    bar: root
         //}
     }
@@ -43,12 +49,8 @@ PanelWindow {
             right: parent.right
         }
 
-        Power {
-            bar: root
-        }
-
-        Image {
-            source: "meat.png"
-        }
+        //Power {
+        //    bar: root
+        //}
     }
 }
