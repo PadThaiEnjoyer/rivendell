@@ -26,6 +26,7 @@
 - quickshell
 - upower
 - kitty
+- ttf-go-nerd
 - rofi
 - brightnessctl
 - sox
@@ -34,16 +35,14 @@
 
 ## Plugins
 
-Install the official plugins and enable hyprwinwrap. Also install and enable my plugins (see below).
+Install and enable my plugins (see below).
 
 ```
 hyprpm udpate
 
-hyprpm add https://github.com/hyprwm/hyprland-plugins
 hyprpm add https://codeberg.org/zacoons/ipc-closewindowv2
 hyprpm add https://codeberg.org/zacoons/imgborders
 
-hyprpm enable hyprwinwrap
 hyprpm enable ipc-closewindowv2
 hyprpm enable imgborders
 ```
