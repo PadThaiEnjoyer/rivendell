@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -11,7 +13,7 @@ Rectangle {
     property real renderWidth: width
     property real renderHeight: height
 
-    property real blurRadius: 20
+    property real blurRadius: 2
     property real blurSamples: 41
 
     property bool reverse: false
@@ -150,8 +152,6 @@ Rectangle {
             anchors.fill: parent
             radius: root.radius
             color: "transparent"
-            border.color: "white"
-            border.width: 1
         }
     }
 

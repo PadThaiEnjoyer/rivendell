@@ -14,8 +14,9 @@ MouseArea {
     required property var bar
 
     hoverEnabled: true
+    implicitWidth: column.implicitWidth + 10
     Layout.fillHeight: true
-    implicitHeight: column.implicitHeight + 10
+    //implicitHeight: column.implicitHeight + 10
 
     Rectangle {
         anchors.fill: parent

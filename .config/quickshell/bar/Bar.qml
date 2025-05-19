@@ -37,9 +37,9 @@ PanelWindow {
             bar: root
         }
 
-        //Mpris.Players {
-        //    bar: root
-        //}
+        Mpris.Players {
+            bar: root
+        }
     }
 
     RowLayout {
