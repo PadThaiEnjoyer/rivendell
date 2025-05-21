@@ -15,5 +15,6 @@ BarButton {
         sourceSize.width: scaleIcon ? width : (root.width - baseMargin)
         sourceSize.height: scaleIcon ? height : (root.height - baseMargin)
         cache: false
+        smooth: false
     }
 }

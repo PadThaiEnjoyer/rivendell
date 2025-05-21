@@ -1,5 +1,6 @@
 #precmd() { print -rP "" }
-PROMPT="%B☧%b %~ "
+#PROMPT="%B☧%b %~ "
+PROMPT="%~ "
 
 HISTFILE=~/.zsh_history
 HISTSIZE=1000
@@ -21,3 +22,6 @@ bindkey "^[[1;5C" forward-word
 bindkey "^[[1;5D" backward-word
 bindkey "^H" backward-kill-word
 bindkey "^[[3;5~" kill-word
+
+eval "$(ssh-agent -s)" > /dev/null
+ssh-add ~/.ssh/id_ed25519 > /dev/null 2>&1

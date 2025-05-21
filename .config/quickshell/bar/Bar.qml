@@ -16,41 +16,100 @@ PanelWindow {
         left: true
         right: true
     }
+    exclusiveZone: 48
+    implicitHeight: 256
     color: "transparent"
-    implicitHeight: 38
+    mask: barRegion
 
-    RowLayout {
-        Layout.fillHeight: true
-        Layout.fillWidth: true
-
-        anchors {
-            top: parent.top
-            bottom: parent.bottom
-            left: parent.left
-        }
-
-        Workspaces {
-            bar: root
-        }
-
-        SysTray.SysTray {
-            bar: root
-        }
-
-        Mpris.Players {
-            bar: root
-        }
+    Region {
+        id: barRegion
+        width: bar.width
+        height: bar.height
     }
 
-    RowLayout {
+    Item {
+        id: bar
+
         anchors {
             top: parent.top
-            bottom: parent.bottom
+            left: parent.left
             right: parent.right
         }
 
-        //Power {
-        //    bar: root
-        //}
+        implicitHeight: 48
+
+        Rectangle {
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                left: parent.left
+            }
+
+            implicitWidth: left.width
+            implicitHeight: left.height
+            color: "#3B253F"
+
+            Rectangle {
+                z: -1
+                anchors.fill: parent
+                color: "#FFAF0B"
+                anchors.margins: -4
+            }
+
+            RowLayout {
+                id: left
+
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                    left: parent.left
+                }
+
+                Workspaces {
+                    bar: root
+                }
+
+                SysTray.SysTray {
+                    bar: root
+                }
+            }
+        }
+
+        Rectangle {
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                right: parent.right
+            }
+
+            implicitWidth: right.width
+            implicitHeight: right.height
+            color: "#3B253F"
+
+            Rectangle {
+                z: -1
+                anchors.fill: parent
+                color: "#FFAF0B"
+                anchors.margins: -4
+            }
+
+            RowLayout {
+                id: right
+
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                    right: parent.right
+                }
+
+                Mpris.Players {
+                    bar: root
+                }
+
+                Power {
+                    bar: root
+                }
+            }
+        }
     }
 }

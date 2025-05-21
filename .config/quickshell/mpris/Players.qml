@@ -16,12 +16,6 @@ MouseArea {
     hoverEnabled: true
     implicitWidth: column.implicitWidth + 10
     Layout.fillHeight: true
-    //implicitHeight: column.implicitHeight + 10
-
-    Rectangle {
-        anchors.fill: parent
-        color: "red"
-    }
 
     PersistentProperties {
         id: persist
@@ -66,26 +60,26 @@ MouseArea {
 
         implicitHeight: column.implicitHeight + 10
 
-        BackgroundArt {
-            id: bkg
-            anchors.fill: parent
-            overlay.color: "#30000000"
+        //BackgroundArt {
+        //    id: bkg
+        //    anchors.fill: parent
+        //    overlay.color: "#30000000"
 
-            function updateArt(reverse: bool) {
-                console.log("update art", MprisController.activeTrack.artUrl);
-                this.setArt(MprisController.activeTrack.artUrl, reverse, false);
-            }
+        //    function updateArt(reverse: bool) {
+        //        console.log("update art", MprisController.activeTrack.artUrl);
+        //        this.setArt(MprisController.activeTrack.artUrl, reverse, false);
+        //    }
 
-            Component.onCompleted: this.updateArt(false)
+        //    Component.onCompleted: this.updateArt(false)
 
-            Connections {
-                target: MprisController
+        //    Connections {
+        //        target: MprisController
 
-                function onTrackChanged(reverse: bool) {
-                    bkg.updateArt(reverse);
-                }
-            }
-        }
+        //        function onTrackChanged(reverse: bool) {
+        //            bkg.updateArt(reverse);
+        //        }
+        //    }
+        //}
 
         RowLayout {
             id: column
@@ -97,7 +91,7 @@ MouseArea {
 
             ClickableIcon {
                 Layout.fillHeight: true
-                image: "root:icons/rewind.svg"
+                image: "/home/zac/assets/rewind.png"
                 implicitWidth: height
                 scaleIcon: false
                 baseMargin: 3
@@ -108,7 +102,7 @@ MouseArea {
 
             ClickableIcon {
                 Layout.fillHeight: true
-                image: `root:icons/${MprisController.isPlaying ? "pause" : "play"}.svg`
+                image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
                 implicitWidth: height
                 scaleIcon: false
                 hoverEnabled: false
@@ -118,7 +112,7 @@ MouseArea {
 
             ClickableIcon {
                 Layout.fillHeight: true
-                image: "root:icons/fast-forward.svg"
+                image: "/home/zac/assets/fastforward.png"
                 implicitWidth: height
                 scaleIcon: false
                 baseMargin: 3

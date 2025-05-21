@@ -10,13 +10,12 @@
 + rofi theme
 - fancy looking screenshot tool
 - push dotfiles to git repo
-- discord theme?
 
 # Deps
 
 - a cpu, gpu, motherboard, monitor, keyboard, probably a network adapter of some sort, etc.
 - GNU coreutils, etc.
-- hyprland
+- the LATEST version of hyprland-git
 - hyprpolkitagent
 - wireplumber, pipewire, pipewire-jack, pipewire-alsa, pipewire-pulse
 - xdg-desktop-portal-hyprland, xdg-desktop-portal-gtk
@@ -26,7 +25,7 @@
 - quickshell
 - upower
 - kitty
-- ttf-go-nerd
+- ttf-bigblueterminal-nerd
 - rofi
 - brightnessctl
 - sox

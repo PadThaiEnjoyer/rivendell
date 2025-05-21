@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import Quickshell.Services.UPower
+import Qt5Compat.GraphicalEffects
 
 Item {
     id: root
@@ -10,51 +11,44 @@ Item {
     readonly property var chargeState: UPower.displayDevice.state
     readonly property bool isCharging: chargeState == UPowerDeviceState.Charging
     readonly property bool isPluggedIn: isCharging || chargeState == UPowerDeviceState.PendingCharge
-    readonly property real percentage: UPower.displayDevice.percentage + 0.1
+    readonly property real percentage: UPower.displayDevice.percentage + 0.7
     readonly property bool isLow: percentage <= 0.20
 
     width: 32
     height: 32
 
+    //Image {
+    //    id: img
+    //    source: "/home/zac/assets/battery.png"
+    //    smooth: false
+    //    anchors.fill: parent
+    //}
+
     Rectangle {
         id: progressBar
-        //anchors.bottom: parent.bottom
-        //anchors.left: parent.left
-        //anchors.right: parent.right
-        width: 32
-        height: 0.0001
-        //height: root.percentage
-        color: "red"
-        visible: false
-    }
-    Item {
-        id: progressBarMask
-        width: 32
-        height: 32
-        anchors.centerIn: parent
-        visible: false
-        layer.enabled: true
-        Rectangle {
-            anchors.fill: parent
-            radius: width / 2
-            color: "black"
-        }
-    }
-    MultiEffect {
         anchors.fill: parent
-        source: progressBar
-        maskEnabled: true
-        maskSource: progressBarMask
+        color: "#99000000"
+        Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: root.percentage * parent.height
+            color: "#EEA939"
+        }
+        visible: false
     }
 
     Image {
-        id: img
+        id: mask
+        source: "/home/zac/assets/battery-mask.png"
+        smooth: false
         anchors.fill: parent
+        visible: false
+    }
 
-        source: "root:bar/circular-vat.png"
-
-        sourceSize.width: parent.width
-        sourceSize.height: parent.height
-        visible: true
+    OpacityMask {
+        anchors.fill: parent
+        source: progressBar
+        maskSource: mask
     }
 }

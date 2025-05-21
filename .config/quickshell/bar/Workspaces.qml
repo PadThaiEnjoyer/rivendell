@@ -17,7 +17,7 @@ MouseArea {
     signal workspaceAdded(workspace: HyprlandWorkspace)
 
     implicitWidth: row.implicitWidth
-    Layout.fillHeight: true
+    implicitHeight: row.implicitHeight
 
     onWheel: e => {
         e.accepted = true;
@@ -33,7 +33,7 @@ MouseArea {
         id: row
 
         anchors.fill: parent
-        spacing: 0
+        spacing: 8
 
         Repeater {
             model: root.wsCount
@@ -47,8 +47,8 @@ MouseArea {
                 property bool exists: workspace != null
                 property bool active: (root.monitor?.activeWorkspace ?? false) && root.monitor.activeWorkspace == workspace
 
-                width: 32
-                Layout.fillHeight: true
+                width: 26
+                height: 26
 
                 onPressed: Hyprland.dispatch(`workspace ${wsIndex}`)
 
@@ -72,26 +72,21 @@ MouseArea {
                 }
 
                 property real animActive: active ? 1 : 0
-                //Behavior on animActive {
-                //    NumberAnimation {
-                //        duration: 150
-                //    }
-                //}
 
                 property real animExists: exists ? 1 : 0
-                //Behavior on animExists {
-                //    NumberAnimation {
-                //        duration: 100
-                //    }
-                //}
 
                 Rectangle {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    radius: 8
-                    scale: parent.animActive ? 1.3 : 1
-                    color: parent.animExists ? "#ffbd38" : "#3d131b"
+                    anchors.fill: parent
+                    anchors.margins: 2
+                    radius: width / 2
+                    scale: parent.animActive ? 1.2 : 1
+                    color: parent.animExists ? "#C0DB4C" : "#59622D"
+                }
+                Image {
+                    anchors.fill: parent
+                    scale: parent.animActive ? 1.2 : 1
+                    smooth: false
+                    source: "/home/zac/assets/workspace.png"
                 }
             }
         }

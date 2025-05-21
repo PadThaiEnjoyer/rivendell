@@ -14,6 +14,8 @@ Rectangle {
     implicitWidth: row.implicitWidth + 10
     Layout.fillHeight: true
 
+    color: "transparent"
+
     RowLayout {
         id: row
         implicitWidth: childrenRect.width
