@@ -2,59 +2,95 @@
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
 	    "source": "~/.config/fastfetch/chi-ro.txt",
+		"padding": {
+			"top": 2,
+		},
     },
     "display": {
-        "separator": " "
+        "separator": ""
     },
     "modules": [
         "break",
         "break",
         "break",
+
         {
             "type": "title",
-            "keyWidth": 10
+            "keyWidth": 10,
+			"format": "╔═══════════ஓ๑{}@{}๑ஓ═══════════╗",
         },
-        {
-            "type": "custom",
-            "format": ""
-        },
+
         {
             "type": "os",
-            "key": "~ ",
+            "key": " ",
+			"format": "║OS   | {} {}",
         },
         {
             "type": "kernel",
-            "key": "~ ",
+            "key": " ",
+			"format": "║KERN | {} {}",
         },
         {
             "type": "packages",
-            "format": "{} (pacman)",
-            "key": "~ ",
+            "key": " ",
+			"format": "║PKGC | {}",
         },
+
+        {
+            "type": "custom",
+            "format": "╠═══════════════════════════════════════╣",
+        },
+
+
         {
             "type": "shell",
-            "key": "~ ",
+            "key": " ",
+			"format": "║SH   | {}",
         },
         {
             "type": "terminal",
-            "key": "~ ",
+            "key": " ",
+			"format": "║TERM | {}",
         },
         {
             "type": "wm",
-            "key": "~ ",
+            "key": " ",
+			"format": "║WM   | {}",
         },
         {
             "type": "uptime",
-            "key": "~ ",
+            "key": " ",
+			"format": "║UPT  | {2}h {3}m",
         },
+
+		{
+			"type": "cpu",
+            "key": " ",
+			"format": "║CPU  | {}",
+		},
+		{
+			"type": "gpu",
+            "key": " ",
+			"format": "║GPU  | {} {}",
+		},
+		{
+			"type": "memory",
+            "key": " ",
+			"format": "║MEM  | {} {}",
+		},
+		{
+			"type": "display",
+            "key": " ",
+			"format": "║MNTR | {}x{} {}Hz {6} {7}",
+		},
+
         {
-            "type": "media",
-            "key": "~ ",
+            "type": "custom",
+            "format": "╘════════════════ஓ๑@๑ஓ══════════════════╛",
         },
-        {
-            "type": "player",
-            "key": "~ ",
-        },
-        "break"
+
+        "break",
+        "break",
+        "break",
     ]
 }
