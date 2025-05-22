@@ -104,9 +104,16 @@ Rectangle {
                             id: menuContentLoader
                             active: item.targetMenuOpen || rightclickMenu.visible || mouseArea.containsMouse
 
-                            sourceComponent: MenuView {
-                                menu: item.modelData.menu
-                                onClose: item.targetMenuOpen = false
+                            sourceComponent: Rectangle {
+                                x: 100
+                                y: 100
+                                width: 100
+                                height: 100
+                                color: "red"
+                                //MenuView {
+                                //    menu: item.modelData.menu
+                                //    onClose: item.targetMenuOpen = false
+                                //}
                             }
                         }
                     }

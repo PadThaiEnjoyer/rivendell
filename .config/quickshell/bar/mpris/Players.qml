@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Services.Mpris
+import "../.."
 import ".."
 
 MouseArea {
@@ -60,27 +61,6 @@ MouseArea {
 
         implicitHeight: column.implicitHeight + 10
 
-        //BackgroundArt {
-        //    id: bkg
-        //    anchors.fill: parent
-        //    overlay.color: "#30000000"
-
-        //    function updateArt(reverse: bool) {
-        //        console.log("update art", MprisController.activeTrack.artUrl);
-        //        this.setArt(MprisController.activeTrack.artUrl, reverse, false);
-        //    }
-
-        //    Component.onCompleted: this.updateArt(false)
-
-        //    Connections {
-        //        target: MprisController
-
-        //        function onTrackChanged(reverse: bool) {
-        //            bkg.updateArt(reverse);
-        //        }
-        //    }
-        //}
-
         RowLayout {
             id: column
 
@@ -90,8 +70,11 @@ MouseArea {
             }
 
             ClickableIcon {
-                Layout.fillHeight: true
-                image: "/home/zac/assets/rewind.png"
+                //Layout.fillHeight: true
+                width: 26
+                height: 26
+                image: "/home/zac/assets/fastforward.png"
+                mirror: true
                 implicitWidth: height
                 scaleIcon: false
                 baseMargin: 3
@@ -101,7 +84,9 @@ MouseArea {
             }
 
             ClickableIcon {
-                Layout.fillHeight: true
+                width: 26
+                height: 26
+                //Layout.fillHeight: true
                 image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
                 implicitWidth: height
                 scaleIcon: false
@@ -111,7 +96,9 @@ MouseArea {
             }
 
             ClickableIcon {
-                Layout.fillHeight: true
+                //Layout.fillHeight: true
+                width: 26
+                height: 26
                 image: "/home/zac/assets/fastforward.png"
                 implicitWidth: height
                 scaleIcon: false

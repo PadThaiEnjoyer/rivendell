@@ -62,7 +62,7 @@ ColumnLayout {
 
             property var separator: Component {
                 Item {
-                    implicitHeight: seprect.height + 6
+                    implicitWidth: seprect.width + 6
 
                     Rectangle {
                         id: seprect
@@ -80,7 +80,7 @@ ColumnLayout {
             }
 
             sourceComponent: modelData.isSeparator ? separator : item
-            Layout.fillWidth: true
+            Layout.fillHeight: true
         }
     }
 }

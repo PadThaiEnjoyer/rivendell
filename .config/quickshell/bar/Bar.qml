@@ -1,8 +1,9 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import QtQuick.Layouts
 import Quickshell.Wayland
-import "../mpris" as Mpris
+import "mpris" as Mpris
 import "systray" as SysTray
 
 PanelWindow {
@@ -45,15 +46,23 @@ PanelWindow {
                 left: parent.left
             }
 
-            implicitWidth: left.width
+            implicitWidth: left.width + left.anchors.leftMargin + left.anchors.rightMargin
             implicitHeight: left.height
             color: "#3B253F"
 
             Rectangle {
                 z: -1
                 anchors.fill: parent
-                color: "#FFAF0B"
+                color: "#BE850E"
                 anchors.margins: -4
+            }
+            Image {
+                width: 16 * 6
+                height: 4 * 6
+                anchors.top: parent.bottom
+                anchors.left: parent.left
+                source: "/home/zac/assets/bar-decor.png"
+                smooth: false
             }
 
             RowLayout {
@@ -63,6 +72,7 @@ PanelWindow {
                     top: parent.top
                     bottom: parent.bottom
                     left: parent.left
+                    leftMargin: 4
                 }
 
                 Workspaces {
@@ -82,15 +92,24 @@ PanelWindow {
                 right: parent.right
             }
 
-            implicitWidth: right.width
+            implicitWidth: right.width + right.anchors.leftMargin + right.anchors.rightMargin
             implicitHeight: right.height
             color: "#3B253F"
 
             Rectangle {
                 z: -1
                 anchors.fill: parent
-                color: "#FFAF0B"
+                color: "#BE850E"
                 anchors.margins: -4
+            }
+            Image {
+                width: 16 * 6
+                height: 4 * 6
+                anchors.top: parent.bottom
+                anchors.right: parent.right
+                source: "/home/zac/assets/bar-decor.png"
+                smooth: false
+                mirror: true
             }
 
             RowLayout {
@@ -100,13 +119,17 @@ PanelWindow {
                     top: parent.top
                     bottom: parent.bottom
                     right: parent.right
+                    rightMargin: 4
                 }
 
                 Mpris.Players {
                     bar: root
                 }
 
+                Theme {}
+
                 Power {
+                    id: power
                     bar: root
                 }
             }

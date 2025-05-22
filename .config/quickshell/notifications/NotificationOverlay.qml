@@ -4,10 +4,12 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 
 PanelWindow {
+    id: root
+
     WlrLayershell.namespace: "shell:notifications"
     exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
-    //color: "#30606000"
+    //color: "transparent"
+    color: "red"
 
     anchors {
         left: true
@@ -21,6 +23,7 @@ PanelWindow {
     NotificationDisplay {
         id: display
 
+        window: root
         anchors.fill: parent
 
         stack.y: 5 + 55//(NotificationManager.showTrayNotifs ? 55 : 0)

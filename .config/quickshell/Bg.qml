@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Particles
+import "./"
 
 PanelWindow {
     property var modelData
@@ -21,7 +22,7 @@ PanelWindow {
         id: bg
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        source: "/home/zac/assets/bg.png"
+        source: `${Globals.assetsdir}/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
         smooth: false
     }
     MultiEffect {
@@ -39,7 +40,7 @@ PanelWindow {
         font.family: "BigBlueTermPlusNerdFont"
         font.pointSize: 100
         font.bold: true
-        color: "#3B2640"
+        color: Globals.isDarkTheme ? "#9292B6" : "#3B2640"
 
         Process {
             id: dateProc
@@ -57,72 +58,72 @@ PanelWindow {
         }
     }
 
-    ParticleSystem {
-        x: 1030
-        y: 680
-        width: 200
-        ImageParticle {
-            groups: ["water"]
-            //sprites: Sprite {
-            //	source: "leaf1.png"
-            //	//frameCount: 6
-            //	//frameDuration: 80
-            //}
-            spritesInterpolate: false
-
-            rotationVariation: 360
-            rotationVelocityVariation: 360
-        }
-        ImageParticle {
-            groups: ["trail"]
-            source: "qrc:///particleresources/glowdot.png"
-            color: "#7765A5E7"
-            z: -2
-        }
-        Emitter {
-            anchors.bottom: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-
-            group: "water"
-            emitRate: 10
-            lifeSpan: 5000
-            lifeSpanVariation: 100
-
-            size: 50
-            endSize: 40
-            sizeVariation: 30
-
-            velocity: AngleDirection {
-                angleVariation: 10
-                magnitude: -10
-                magnitudeVariation: 10
-            }
-        }
-        TrailEmitter {
-            follow: "water"
-            group: "trail"
-            emitRatePerParticle: 20
-
-            size: 36
-            sizeVariation: 8
-            endSize: 16
-
-            //velocity: AngleDirection {
-            //	angleVariation: 360
-            //	magnitude: 20
-            //	magnitudeVariation: 10
-            //}
-        }
-        Gravity {
-            groups: ["water"]
-            magnitude: 50
-        }
-        Turbulence {
-            groups: ["trail"]
-            strength: 8
-        }
-    }
+    // ParticleSystem {
+    //     x: 1030
+    //     y: 680
+    //     width: 200
+    //     ImageParticle {
+    //         groups: ["water"]
+    //         //sprites: Sprite {
+    //         //	source: "leaf1.png"
+    //         //	//frameCount: 6
+    //         //	//frameDuration: 80
+    //         //}
+    //         spritesInterpolate: false
+    //
+    //         rotationVariation: 360
+    //         rotationVelocityVariation: 360
+    //     }
+    //     ImageParticle {
+    //         groups: ["trail"]
+    //         source: "qrc:///particleresources/glowdot.png"
+    //         color: "#7765A5E7"
+    //         z: -2
+    //     }
+    //     Emitter {
+    //         anchors.bottom: parent.top
+    //         anchors.left: parent.left
+    //         anchors.right: parent.right
+    //
+    //         group: "water"
+    //         emitRate: 10
+    //         lifeSpan: 5000
+    //         lifeSpanVariation: 100
+    //
+    //         size: 50
+    //         endSize: 40
+    //         sizeVariation: 30
+    //
+    //         velocity: AngleDirection {
+    //             angleVariation: 10
+    //             magnitude: -10
+    //             magnitudeVariation: 10
+    //         }
+    //     }
+    //     TrailEmitter {
+    //         follow: "water"
+    //         group: "trail"
+    //         emitRatePerParticle: 20
+    //
+    //         size: 36
+    //         sizeVariation: 8
+    //         endSize: 16
+    //
+    //         //velocity: AngleDirection {
+    //         //	angleVariation: 360
+    //         //	magnitude: 20
+    //         //	magnitudeVariation: 10
+    //         //}
+    //     }
+    //     Gravity {
+    //         groups: ["water"]
+    //         magnitude: 50
+    //     }
+    //     Turbulence {
+    //         groups: ["trail"]
+    //         strength: 8
+    //     }
+    // }
 
     //Image {
     //    id: mid

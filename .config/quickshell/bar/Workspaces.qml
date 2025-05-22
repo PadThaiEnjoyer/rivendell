@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell.Hyprland
 
@@ -76,17 +77,24 @@ MouseArea {
                 property real animExists: exists ? 1 : 0
 
                 Rectangle {
+                    id: fill
                     anchors.fill: parent
                     anchors.margins: 2
                     radius: width / 2
-                    scale: parent.animActive ? 1.2 : 1
                     color: parent.animExists ? "#C0DB4C" : "#59622D"
                 }
                 Image {
                     anchors.fill: parent
-                    scale: parent.animActive ? 1.2 : 1
                     smooth: false
                     source: "/home/zac/assets/workspace.png"
+                }
+                MultiEffect {
+                    source: fill
+                    anchors.fill: fill
+                    blur: 1.0
+                    brightness: 0.3
+                    blurEnabled: true
+                    visible: parent.animActive
                 }
             }
         }

@@ -5,6 +5,7 @@ BarButton {
     required property string image
     property alias cache: imageComponent.cache
     property alias asynchronous: imageComponent.asynchronous
+    property alias mirror: imageComponent.mirror
     property bool scaleIcon: !asynchronous
 
     Image {

@@ -11,7 +11,7 @@ Item {
     readonly property var chargeState: UPower.displayDevice.state
     readonly property bool isCharging: chargeState == UPowerDeviceState.Charging
     readonly property bool isPluggedIn: isCharging || chargeState == UPowerDeviceState.PendingCharge
-    readonly property real percentage: UPower.displayDevice.percentage + 0.7
+    readonly property real percentage: UPower.displayDevice.percentage + 0.8
     readonly property bool isLow: percentage <= 0.20
 
     width: 32
@@ -24,20 +24,6 @@ Item {
     //    anchors.fill: parent
     //}
 
-    Rectangle {
-        id: progressBar
-        anchors.fill: parent
-        color: "#99000000"
-        Rectangle {
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: root.percentage * parent.height
-            color: "#EEA939"
-        }
-        visible: false
-    }
-
     Image {
         id: mask
         source: "/home/zac/assets/battery-mask.png"
@@ -46,9 +32,30 @@ Item {
         visible: false
     }
 
-    OpacityMask {
+    Rectangle {
+        id: progressBar
         anchors.fill: parent
+        color: "black"
+        Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: root.percentage * parent.height
+            color: root.isLow ? "red" : "#EEA939"
+        }
+        visible: false
+    }
+    OpacityMask {
+        id: pBarMask
+        anchors.fill: progressBar
         source: progressBar
         maskSource: mask
+    }
+    MultiEffect {
+        source: pBarMask
+        anchors.fill: pBarMask
+        blur: 1.0
+        brightness: 0.3
+        blurEnabled: true
     }
 }
