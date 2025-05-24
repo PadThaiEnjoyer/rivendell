@@ -95,6 +95,12 @@ MouseArea {
                     brightness: 0.3
                     blurEnabled: true
                     visible: parent.animActive
+                    opacity: parent.animActive ? 1.0 : 0
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: 100
+                        }
+                    }
                 }
             }
         }

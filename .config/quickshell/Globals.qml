@@ -9,10 +9,19 @@ Singleton {
 
     property var isDarkTheme: false
     readonly property var kittenThemeProc: Process {
-        command: ["sh", "-c", `kitten theme --reload-in=all Gruvbox ${isDarkTheme ? "Light" : "Dark"} Soft`]
+        command: ["sh", "-c", `kitten theme --reload-in=all Gruvbox ${!isDarkTheme ? "Dark" : "Light"} Soft`]
+    }
+    readonly property var gtk4ThemeProc: Process {
+        command: ["sh", "-c", `gsettings set org.gnome.desktop.interface color-scheme "prefer-${!isDarkTheme ? "dark" : "light"}"`]
+    }
+    readonly property var gtk3ThemeProc: Process {
+        command: ["sh", "-c", `gsettings set org.gnome.desktop.interface gtk-theme "Adwaita${!isDarkTheme ? "-dark" : ""}"`]
     }
     onIsDarkThemeChanged: () => {
+        console.log(isDarkTheme);
         kittenThemeProc.running = true;
+        gtk4ThemeProc.running = true;
+        gtk3ThemeProc.running = true;
     }
 
     readonly property var colors: QtObject {

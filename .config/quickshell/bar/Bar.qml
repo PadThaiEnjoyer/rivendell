@@ -72,8 +72,13 @@ PanelWindow {
                     top: parent.top
                     bottom: parent.bottom
                     left: parent.left
-                    leftMargin: 4
+                    leftMargin: 7
+                    rightMargin: 7
                 }
+
+                spacing: 12
+
+                Launcher {}
 
                 Workspaces {
                     bar: root
@@ -119,8 +124,11 @@ PanelWindow {
                     top: parent.top
                     bottom: parent.bottom
                     right: parent.right
-                    rightMargin: 4
+                    leftMargin: 7
+                    rightMargin: 7
                 }
+
+                spacing: 12
 
                 Mpris.Players {
                     bar: root

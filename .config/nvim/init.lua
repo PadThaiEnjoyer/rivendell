@@ -8,7 +8,8 @@ vim.opt.clipboard = "unnamedplus"
 -- Aesthetic
 vim.cmd [[let g:gruvbox_material_background = 'soft']]
 vim.cmd [[colorscheme gruvbox-material]]
-vim.opt.background = "light"
+local colorscheme = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme")
+vim.opt.background = colorscheme:gsub("%s+", "") == "'prefer-dark'" and "dark" or "light"
 vim.opt.guicursor = ""
 vim.opt.termguicolors = true
 vim.o.winborder = "rounded"
