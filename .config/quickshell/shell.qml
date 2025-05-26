@@ -1,11 +1,21 @@
 import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import QtQuick
+import QtQuick.Effects
+import QtQuick.Layouts
 import "bar"
-import "notifications" as Notifs
+import "notifs" as Notifs
+import "launcher" as Launcher
 
 ShellRoot {
     Bg {}
-    Bar {}
-    //Notifs.NotificationOverlay {
-    //    screen: Quickshell.screens.find(s => s.name == "DP-1")
-    //}
+    Bar {
+        id: bar
+    }
+    Notifs.NotifOverlay {
+        bar: bar
+    }
+
+    Component.onCompleted: Launcher.Controller.init()
 }
