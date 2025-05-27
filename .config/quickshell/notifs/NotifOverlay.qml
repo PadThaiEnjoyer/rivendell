@@ -26,17 +26,12 @@ PanelWindow {
         right: true
     }
 
-    Process {
-        id: playSoundCmd
-        command: ["play", "--no-show-progress", "~/assets/trumpet.wav"]
-    }
     NotificationServer {
         actionsSupported: true
 
         onNotification: notif => {
             notif.tracked = true;
             root.notifs = [...root.notifs, notif];
-            //playSoundCmd.running = true;
         }
     }
 
@@ -87,6 +82,7 @@ PanelWindow {
             notif: modelData
 
             onDismissed: () => {
+                modelData.dismiss();
                 // Remove from list
                 const index = root.notifs.indexOf(notif);
                 if (index > -1)

@@ -47,10 +47,10 @@ Item {
 
                 Text {
                     Layout.maximumWidth: bannerRect.width
-                    text: root.notif.summary
+                    text: root.notif.summary + (root.notif.body ? "\n=======" : "")
                     font.family: "BigBlueTermPlusNerdFont"
                     wrapMode: Text.Wrap
-                    font.pointSize: 12
+                    font.pointSize: 18
                     font.bold: true
                     color: "#9292B6"
                 }
@@ -60,7 +60,7 @@ Item {
                     text: root.notif.body
                     font.family: "BigBlueTermPlusNerdFont"
                     wrapMode: Text.Wrap
-                    font.pointSize: 10
+                    font.pointSize: 14
                     font.bold: false
                     color: "#9292B6"
                 }
