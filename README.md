@@ -1,10 +1,3 @@
-# TODO
-
-- image border plugin
-- trumpet notifications (can pull guy out to fall into abyss)
-+ rofi theme
-- push dotfiles to git repo
-
 # Deps
 
 - a cpu, gpu, motherboard, monitor, keyboard, probably a network adapter of some sort, etc.
@@ -17,13 +10,11 @@
 - upower
 - kitty
 - ttf-bigblueterminal-nerd
-- rofi
 - brightnessctl
 - sox
 - nvim
 - hyprshot
 - hyprpicker
-- zig 0.14.0, vulkan-devel (optional: to run minecraftty)
 
 ## Plugins
 
