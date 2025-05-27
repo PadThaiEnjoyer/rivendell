@@ -55,10 +55,6 @@ Singleton {
             WlrLayershell.namespace: "shell:launcher"
 
             Rectangle {
-                anchors.fill: main
-                anchors.leftMargin: 100
-            }
-            Rectangle {
                 id: main
 
                 anchors.centerIn: parent
@@ -93,6 +89,8 @@ Singleton {
                                 id: search
                                 Layout.fillWidth: true
                                 color: Globals.isDarkTheme ? "#D6C8A6" : "#403D3B"
+
+                                font.family: "BigBlueTermPlusNerdFont"
 
                                 focus: true
                                 Keys.forwardTo: [list]
@@ -305,6 +303,7 @@ Singleton {
                                 }
                                 Text {
                                     text: modelData.name
+                                    font.family: "BigBlueTermPlusNerdFont"
                                     color: Globals.isDarkTheme ? "#D6C8A6" : "#403D3B"
                                     Layout.alignment: Qt.AlignVCenter
                                 }
@@ -323,58 +322,6 @@ Singleton {
                 shadowVerticalOffset: 16
                 shadowHorizontalOffset: 12
             }
-            //AnimatedSprite {
-            //    id: maskSrc
-            //    height: main.height
-            //    width: height
-            //    anchors.centerIn: parent
-            //    smooth: false
-            //    source: "/home/zac/assets/launcher-mask.png"
-            //    frameCount: 3
-            //    frameWidth: 32
-            //    frameHeight: 32
-            //    frameRate: 8
-            //    interpolate: false
-            //    visible: false
-            //}
-            //OpacityMask {
-            //    anchors.fill: main
-            //    source: main
-            //    maskSource: maskSrc
-            //    invert: true
-            //}
-
-            //ParticleSystem {
-            //    anchors.centerIn: parent
-            //    width: main.width + 100
-            //    height: main.height + 100
-            //    ItemParticle {
-            //        groups: ["stars"]
-            //        delegate: Rectangle {
-            //            width: 16
-            //            height: 16
-            //            color: "black"
-            //        }
-            //    }
-            //    Emitter {
-            //        group: "stars"
-            //        emitRate: 100
-            //        lifeSpan: 500
-            //        size: 24
-            //        sizeVariation: 8
-            //        velocity: TargetDirection {
-            //            targetX: main.width / 2
-            //            targetY: main.height / 2
-            //            proportionalMagnitude: true
-            //            magnitude: 0.8
-            //        }
-            //        velocityFromMovement: 8
-            //        anchors.fill: parent
-            //        shape: EllipseShape {
-            //            fill: false
-            //        }
-            //    }
-            //}
         }
     }
 

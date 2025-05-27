@@ -22,7 +22,7 @@ PanelWindow {
         id: bg
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        source: `${Globals.assetsdir}/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
+        source: `/home/zac/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
         smooth: false
     }
     MultiEffect {
