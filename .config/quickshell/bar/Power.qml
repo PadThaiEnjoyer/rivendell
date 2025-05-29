@@ -54,8 +54,8 @@ Item {
     MultiEffect {
         source: pBarMask
         anchors.fill: pBarMask
+        brightness: root.isCharging ? 0.3 : 0
         blur: 1.0
-        brightness: 0.3
-        blurEnabled: true
+        blurEnabled: root.isCharging
     }
 }

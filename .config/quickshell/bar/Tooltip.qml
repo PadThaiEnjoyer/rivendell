@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -69,7 +71,7 @@ Scope {
     Timer {
         id: hangTimer
         interval: root.hangTime
-        onTriggered: doLastHide()
+        onTriggered: root.doLastHide()
     }
 
     property real scaleMul: lastActiveItem && lastActiveItem.targetVisible ? 1 : 0
@@ -81,15 +83,14 @@ Scope {
 
     LazyLoader {
         id: popupLoader
-        activeAsync: shownItem != null
+        activeAsync: root.shownItem != null
 
         PopupWindow {
             id: popup
 
             anchor {
-                window: bar
-                rect.x: bar.tooltipXOffset
-                rect.y: tooltipItem.highestAnimY
+                window: root.bar
+                rect.y: root.bar.tooltipYOffset
                 adjustment: PopupAdjustment.None
             }
 
@@ -109,12 +110,8 @@ Scope {
             }
 
             //height: bar.height
-            width: Math.max(700, tooltipItem.largestAnimWidth) // max due to qtwayland glitches
-            height: {
-                const h = tooltipItem.lowestAnimY - tooltipItem.highestAnimY;
-                //console.log(`seth ${h} ${tooltipItem.highestAnimY} ${tooltipItem.lowestAnimY}; ${tooltipItem.y1} ${tooltipItem.y2}`)
-                return h;
-            }
+            //implicitWidth: Math.max(700, tooltipItem.largestAnimWidth) // max due to qtwayland glitches
+            //implicitHeight: Math.max(700, tooltipItem.largestAnimHeight) // max due to qtwayland glitches
             visible: true
             color: "transparent"
             //color: "#20ff0000"
@@ -132,20 +129,6 @@ Scope {
                     }
                 }
             }
-
-            /*Rectangle {
-				color: "#10ff0000"
-				//y: tooltipItem.highestAnimY
-				height: tooltipItem.lowestAnimY - tooltipItem.highestAnimY
-				width: parent.width
-			}
-
-			Rectangle {
-				color: "#1000ff00"
-				//y: tooltipItem.highestAnimY
-				height: popup.height
-				width: parent.width
-			}*/
 
             Item {
                 id: tooltipItem
@@ -171,33 +154,11 @@ Scope {
                 // bkg
                 Rectangle {
                     anchors.fill: parent
-                    color: "red"
+                    color: "#3B253F"
                 }
 
                 readonly property var targetWidth: shownItem?.implicitWidth ?? 0
                 readonly property var targetHeight: shownItem?.implicitHeight ?? 0
-
-                property var largestAnimWidth: 0
-                property var highestAnimY: 0 // unused due to reposition timing issues
-                property var lowestAnimY: bar.height
-
-                onTargetWidthChanged: {
-                    if (targetWidth > largestAnimWidth) {
-                        largestAnimWidth = targetWidth;
-                    }
-                }
-
-                onTargetYChanged: updateYBounds()
-                onTargetHeightChanged: updateYBounds()
-                function updateYBounds() {
-                    if (targetY - targetHeight / 2 < highestAnimY)
-                    //highestAnimY = targetY - targetHeight / 2
-                    {}
-
-                    if (targetY + targetHeight / 2 > lowestAnimY)
-                    //lowestAnimY = targetY + targetHeight / 2
-                    {}
-                }
 
                 readonly property real targetY: {
                     if (shownItem == null)
@@ -205,9 +166,15 @@ Scope {
                     const target = bar.contentItem.mapFromItem(shownItem.owner, 0, shownItem.targetRelativeY).y;
                     return bar.boundedY(target, shownItem.implicitHeight / 2);
                 }
+                readonly property real targetX: {
+                    if (root.shownItem == null)
+                        return 0;
+                    const target = root.bar.contentItem.mapFromItem(root.shownItem.owner, 0, root.shownItem.targetRelativeX).x;
+                    return root.bar.boundedX(target, root.shownItem.implicitWidth / 2);
+                }
 
                 property var w: -1
-                width: Math.max(1, w)
+                implicitWidth: Math.max(1, w)
 
                 property var y1: -1
                 property var y2: -1

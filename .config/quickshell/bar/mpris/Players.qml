@@ -12,26 +12,14 @@ import ".."
 MouseArea {
     id: root
 
+    required property var window
     required property var bar
 
     hoverEnabled: true
     implicitWidth: column.implicitWidth + 10
     Layout.fillHeight: true
 
-    PersistentProperties {
-        id: persist
-        reloadableId: "MusicWidget"
-        property bool widgetOpen: false
-
-        onReloaded: {
-            rightclickMenu.snapOpacity(widgetOpen ? 1.0 : 0.0);
-        }
-    }
-
-    property alias widgetOpen: persist.widgetOpen
-
     acceptedButtons: Qt.RightButton
-    onPressed: widgetOpen = !widgetOpen
 
     onWheel: event => {
         event.accepted = true;
@@ -46,13 +34,12 @@ MouseArea {
         id: widget
         anchors.fill: parent
 
-        property real scaleMul: widgetOpen ? 100 : 1
-        Behavior on scaleMul {
-            SmoothedAnimation {
-                velocity: 600
+        scale: tooltip.visible ? 0.92 : 1
+        Behavior on scale {
+            NumberAnimation {
+                duration: 70
             }
         }
-        scale: scaleCurve.interpolate(scaleMul / 100, 1, (width - 6) / width)
 
         EasingCurve {
             id: scaleCurve
@@ -66,29 +53,25 @@ MouseArea {
 
             anchors {
                 fill: parent
-                margins: 5
             }
 
             ClickableIcon {
-                //Layout.fillHeight: true
-                width: 26
-                height: 26
+                implicitWidth: 20
+                implicitHeight: 20
                 image: "/home/zac/assets/fastforward.png"
                 mirror: true
-                implicitWidth: height
                 scaleIcon: false
-                baseMargin: 3
                 hoverEnabled: false
                 enabled: MprisController.canGoPrevious
                 onClicked: MprisController.previous()
             }
 
             ClickableIcon {
-                width: 26
-                height: 26
-                //Layout.fillHeight: true
+                implicitWidth: 26
+                implicitHeight: 26
+                Layout.leftMargin: -4
+                Layout.rightMargin: -4
                 image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
-                implicitWidth: height
                 scaleIcon: false
                 hoverEnabled: false
                 enabled: MprisController.canTogglePlaying
@@ -96,13 +79,10 @@ MouseArea {
             }
 
             ClickableIcon {
-                //Layout.fillHeight: true
-                width: 26
-                height: 26
+                implicitWidth: 20
+                implicitHeight: 20
                 image: "/home/zac/assets/fastforward.png"
-                implicitWidth: height
                 scaleIcon: false
-                baseMargin: 3
                 hoverEnabled: false
                 enabled: MprisController.canGoNext
                 onClicked: MprisController.next()
@@ -118,7 +98,7 @@ MouseArea {
 
             FrameAnimation {
                 id: posTracker
-                running: positionInfo.player.isPlaying && (tooltip.visible || rightclickMenu.visible)
+                running: positionInfo.player.isPlaying && tooltip.visible
                 onTriggered: positionInfo.player.positionChanged()
             }
 
@@ -130,171 +110,85 @@ MouseArea {
             }
         }
 
-        property TooltipItem tooltip: TooltipItem {
+        property var tooltip: PopupWindow {
             id: tooltip
-            tooltip: bar.tooltip
-            owner: root
 
-            show: root.containsMouse
+            visible: root.containsMouse || tooltipMouseArea.containsMouse
+            // To prevent immediately closing if the mouse goes over a tiny gap or something
+            Behavior on visible {
+                NumberAnimation {
+                    duration: 100
+                }
+            }
 
-            /*ColumnLayout {
-				ColumnLayout {
-					visible: MprisController.activePlayer != null
+            anchor.window: root.window
+            anchor.rect.x: root.window.width - width
+            anchor.rect.y: root.height
 
-					Label { text: MprisController.activeTrack?.title ?? "" }
+            Image {
+                source: "/home/zac/assets/wood.png"
+                smooth: false
+                fillMode: Image.Tile
+                anchors.fill: parent
+            }
 
-					Label {
-						text: {
-							const artist = MprisController.activeTrack?.artist ?? "";
-							const album = MprisController.activeTrack?.album ?? "";
+            width: 500
+            height: 300
 
-							return artist + (album ? ` - ${album}` : "");
-						}
-					}
+            FullheightLabel {
+                visible: MprisController.activePlayer != null
+                text: MprisController.activeTrack?.title ?? ""
+            }
 
-					Label { text: MprisController.activePlayer?.identity ?? "" }
-				}
+            FullheightLabel {
+                visible: MprisController.activePlayer != null
+                text: {
+                    const artist = MprisController.activeTrack?.artist ?? "";
+                    const album = MprisController.activeTrack?.album ?? "";
 
-				Label {
-					visible: MprisController.activePlayer == null
-					text: "No media playing"
-				}
+                    return artist + (album ? ` - ${album}` : "");
+                }
+            }
 
-				Rectangle { implicitHeight: 10; color: "white"; Layout.fillWidth: true }
-				}*/
+            Label {
+                text: {
+                    if (!MprisController.activePlayer)
+                        return "No media playing";
 
-            contentItem.anchors.margins: 0
+                    return MprisController.activePlayer?.identity + " - " + positionInfo.timeStr(positionInfo.position) + " / " + positionInfo.timeStr(positionInfo.length);
+                }
+                font.family: "BigBlueTermPlusNerdFont"
+                color: "#2F2D2D"
+            }
 
-            Item {
-                id: ttcontent
-                width: parent.width
-                height: Math.max(parent.height, implicitHeight)
-                implicitWidth: cl.implicitWidth + 10
-                implicitHeight: cl.implicitHeight + 10 + (MprisController.activePlayer ? 8 : 0)
-
-                ColumnLayout {
-                    id: cl
-                    anchors {
-                        left: parent.left
-                        right: parent.right
-                        top: parent.top
-                        margins: 5
-                    }
-
-                    //visible: MprisController.activePlayer != null
-
-                    FontMetrics {
-                        id: fontmetrics
-                    }
-
-                    FullheightLabel {
-                        visible: MprisController.activePlayer != null
-                        text: MprisController.activeTrack?.title ?? ""
-                    }
-
-                    FullheightLabel {
-                        visible: MprisController.activePlayer != null
-                        text: MprisController.activeTrack?.artist ?? ""
-                        /*text: {
-							const artist = MprisController.activeTrack?.artist ?? "";
-							const album = MprisController.activeTrack?.album ?? "";
-
-							return artist + (album ? ` - ${album}` : "");
-						}*/
-                    }
-
-                    Label {
-                        text: {
-                            if (!MprisController.activePlayer)
-                                return "No media playing";
-
-                            return MprisController.activePlayer?.identity + " - " + positionInfo.timeStr(positionInfo.position) + " / " + positionInfo.timeStr(positionInfo.length);
-                        }
-                    }
+            Rectangle {
+                id: ttprect
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    bottom: parent.bottom
                 }
 
+                color: "#30ceffff"
+                implicitHeight: 8
+                visible: MprisController.activePlayer != null
+
                 Rectangle {
-                    id: ttprect
                     anchors {
                         left: parent.left
-                        right: parent.right
+                        top: parent.top
                         bottom: parent.bottom
                     }
 
-                    color: "#30ceffff"
-                    implicitHeight: 8
-                    visible: MprisController.activePlayer != null
-
-                    Rectangle {
-                        anchors {
-                            left: parent.left
-                            top: parent.top
-                            bottom: parent.bottom
-                        }
-
-                        color: "#80ceffff"
-                        width: parent.width * (root.activePlayer.position / root.activePlayer.length)
-                    }
+                    color: "#80ceffff"
+                    width: parent.width * (root.activePlayer.position / root.activePlayer.length)
                 }
-
-                layer.enabled: true
-                layer.effect: OpacityMask {
-                    maskSource: Rectangle {
-                        width: ttcontent.width
-                        height: ttcontent.height
-                        bottomLeftRadius: 5
-                        bottomRightRadius: 5
-                    }
-                }
-            }
-        }
-
-        property var rightclickMenu: TooltipItem {
-            id: rightclickMenu
-            tooltip: bar.tooltip
-            owner: root
-
-            isMenu: true
-            show: widgetOpen
-            onClose: widgetOpen = false
-
-            // some very large covers take a sec to appear in the background,
-            // so we'll try to preload them.
-            preloadBackground: root.containsMouse
-
-            backgroundComponent: BackgroundArt {
-                id: popupBkg
-                anchors.fill: parent
-                renderHeight: rightclickMenu.implicitHeight
-                renderWidth: rightclickMenu.implicitWidth
-                blurRadius: 100
-                blurSamples: 201
-
-                overlay.color: "#80000000"
-
-                Connections {
-                    target: MprisController
-
-                    function onTrackChanged(reverse: bool) {
-                        console.log(`track changed: rev: ${reverse}`);
-                        popupBkg.setArt(MprisController.activeTrack.artUrl, reverse, false);
-                    }
-                }
-
-                Component.onCompleted: {
-                    setArt(MprisController.activeTrack.artUrl, false, true);
-                }
-            }
-
-            contentItem {
-                implicitWidth: 500
-                implicitHeight: 650
             }
 
             Loader {
-                active: rightclickMenu.visible
+                active: tooltip.visible
                 width: 500
-                height: 650
+                height: 300
 
                 sourceComponent: ColumnLayout {
                     anchors.fill: parent
@@ -360,7 +254,7 @@ MouseArea {
 
                                         Image {
                                             anchors.fill: parent
-                                            anchors.margins: 5
+                                            anchors.margins: 0
                                             source: {
                                                 const entry = DesktopEntries.byId(modelData.desktopEntry);
                                                 console.log(`ent ${entry} id ${modelData.desktopEntry}`);
@@ -385,13 +279,15 @@ MouseArea {
                         Label {
                             anchors.centerIn: parent
                             text: root.activePlayer.identity
+                            font.family: "BigBlueTermPlusNerdFont"
+                            color: "#2F2D2D"
                         }
                     }
 
                     SlideView {
                         id: trackStack
                         Layout.fillWidth: true
-                        implicitHeight: 400
+                        implicitHeight: 100
                         clip: animating || (lastFlicked?.contentX ?? 0) != 0
 
                         // inverse of default tooltip margin - 1px for border
@@ -524,18 +420,18 @@ MouseArea {
                                 image: {
                                     switch (MprisController.loopState) {
                                     case MprisLoopState.None:
-                                        return "root:icons/repeat-none.svg";
+                                        return "/home/zac/assets/repeat-off.png";
                                     case MprisLoopState.Playlist:
-                                        return "root:icons/repeat-all.svg";
+                                        return "/home/zac/assets/repeat.png";
                                     case MprisLoopState.Track:
-                                        return "root:icons/repeat-once.svg";
+                                        return "/home/zac/assets/repeat-once.png";
                                     }
                                 }
 
-                                implicitWidth: 50
+                                Layout.leftMargin: 2
+                                Layout.rightMargin: 2
+                                implicitWidth: 24
                                 implicitHeight: width
-                                scaleIcon: false
-                                baseMargin: 3
                                 enabled: MprisController.loopSupported
                                 onClicked: {
                                     let target = MprisLoopState.None;
@@ -556,41 +452,41 @@ MouseArea {
                             }
 
                             ClickableIcon {
-                                image: "root:icons/rewind.svg"
-                                implicitWidth: 60
+                                image: "/home/zac/assets/fastforward.png"
+                                mirror: true
+                                Layout.leftMargin: 2
+                                Layout.rightMargin: 2
+                                implicitWidth: 32
                                 implicitHeight: width
-                                scaleIcon: false
-                                baseMargin: 3
                                 enabled: MprisController.canGoPrevious
                                 onClicked: MprisController.previous()
                             }
 
                             ClickableIcon {
-                                image: `root:icons/${MprisController.isPlaying ? "pause" : "play"}.svg`
-                                Layout.leftMargin: -10
-                                Layout.rightMargin: -10
-                                implicitWidth: 80
+                                image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
+                                implicitWidth: 42
                                 implicitHeight: width
-                                scaleIcon: false
                                 enabled: MprisController.canTogglePlaying
                                 onClicked: MprisController.togglePlaying()
                             }
 
                             ClickableIcon {
-                                image: "root:icons/fast-forward.svg"
-                                implicitWidth: 60
+                                image: "/home/zac/assets/fastforward.png"
+                                Layout.leftMargin: 2
+                                Layout.rightMargin: 2
+                                implicitWidth: 32
                                 implicitHeight: width
-                                scaleIcon: false
-                                baseMargin: 3
                                 enabled: MprisController.canGoNext
                                 onClicked: MprisController.next()
                             }
 
                             ClickableIcon {
-                                image: `root:icons/${MprisController.hasShuffle ? "shuffle" : "shuffle-off"}.svg`
-                                implicitWidth: 50
+                                image: `/home/zac/assets/${MprisController.hasShuffle ? "shuffle" : "noshuffle"}.png`
+                                Layout.leftMargin: 2
+                                Layout.rightMargin: 2
+                                implicitWidth: 24
                                 implicitHeight: width
-                                scaleIcon: false
+                                smooth: false
                                 enabled: MprisController.shuffleSupported
                                 onClicked: MprisController.setShuffle(!MprisController.hasShuffle)
                             }
@@ -603,6 +499,8 @@ MouseArea {
                         Label {
                             Layout.preferredWidth: lengthLabel.implicitWidth
                             text: positionInfo.timeStr(positionInfo.position)
+                            font.family: "BigBlueTermPlusNerdFont"
+                            color: "#2F2D2D"
                         }
 
                         MediaSlider {
@@ -663,9 +561,18 @@ MouseArea {
                         Label {
                             id: lengthLabel
                             text: positionInfo.timeStr(positionInfo.length)
+                            font.family: "BigBlueTermPlusNerdFont"
+                            color: "#2F2D2D"
                         }
                     }
                 }
+            }
+
+            MouseArea {
+                id: tooltipMouseArea
+                anchors.fill: parent
+                enabled: tooltip.visible
+                hoverEnabled: true
             }
         }
     }
@@ -679,6 +586,8 @@ MouseArea {
         Label {
             id: label
             anchors.verticalCenter: parent.verticalCenter
+            font.family: "BigBlueTermPlusNerdFont"
+            color: "#2F2D2D"
         }
     }
 
@@ -694,6 +603,8 @@ MouseArea {
             anchors.centerIn: parent
             elide: Text.ElideRight
             width: Math.min(parent.width - 20, implicitWidth)
+            font.family: "BigBlueTermPlusNerdFont"
+            color: "#2F2D2D"
         }
     }
 }

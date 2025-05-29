@@ -6,7 +6,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.SystemTray
 import ".."
-import "../.."
+import "../../components"
 
 Rectangle {
     id: root

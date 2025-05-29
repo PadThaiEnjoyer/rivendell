@@ -14,8 +14,11 @@ import Quickshell.Services.SystemTray
 import QtQuick.Particles
 import Qt5Compat.GraphicalEffects
 import ".."
+import "../components"
 
 Singleton {
+    property alias isOpen: persist.launcherOpen
+
     PersistentProperties {
         id: persist
         property bool launcherOpen: false
@@ -312,6 +315,7 @@ Singleton {
                     }
                 }
                 //visible: false
+                PhysicsBody {}
             }
             MultiEffect {
                 source: main

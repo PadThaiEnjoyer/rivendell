@@ -5,11 +5,24 @@ import QtQuick.Layouts
 import Quickshell.Wayland
 import "mpris" as Mpris
 import "systray" as SysTray
+import ".."
 
 PanelWindow {
     id: root
 
     property var modelData
+    readonly property var tooltip: tooltip
+    readonly property real tooltipYOffset: root.height + 2
+    Tooltip {
+        id: tooltip
+        bar: root
+    }
+    function boundedY(targetY: real, height: real): real {
+        return Math.max(bar.anchors.topMargin + height, Math.min(bar.height + bar.anchors.topMargin - height, targetY));
+    }
+    function boundedX(targetX: real, width: real): real {
+        return Math.max(bar.anchors.leftMargin + width, Math.min(bar.width + bar.anchors.leftMargin - width, targetX));
+    }
 
     WlrLayershell.namespace: "shell:bar"
     anchors {
@@ -18,7 +31,7 @@ PanelWindow {
         right: true
     }
     exclusiveZone: 48
-    implicitHeight: 256
+    implicitHeight: 72
     color: "transparent"
     mask: barRegion
 
@@ -130,7 +143,14 @@ PanelWindow {
 
                 spacing: 12
 
+                Time {}
+
+                Volume {
+                    bar: root
+                }
+
                 Mpris.Players {
+                    window: root
                     bar: root
                 }
 
