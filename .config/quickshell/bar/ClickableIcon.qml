@@ -2,20 +2,19 @@ import QtQuick
 
 BarButton {
     id: root
-    required property string image
-    property alias cache: imageComponent.cache
-    property alias asynchronous: imageComponent.asynchronous
-    property alias mirror: imageComponent.mirror
-    property bool scaleIcon: !asynchronous
-
+    property alias image: img.source
+    property alias mirror: img.mirror
+    implicitWidth: 24
+    implicitHeight: 24
     Image {
-        id: imageComponent
+        id: img
         anchors.fill: parent
-
-        source: root.image
-        sourceSize.width: scaleIcon ? width : (root.width - baseMargin)
-        sourceSize.height: scaleIcon ? height : (root.height - baseMargin)
-        cache: false
         smooth: false
+        scale: root.containsMouse ? 0.9 : 1
+        Behavior on scale {
+            NumberAnimation {
+                duration: 70
+            }
+        }
     }
 }

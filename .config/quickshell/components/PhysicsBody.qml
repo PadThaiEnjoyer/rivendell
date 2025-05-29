@@ -8,26 +8,35 @@ Rectangle {
 
     readonly property var gravity: 500
 
-    property var accelX: 0
-    property var accelY: gravity
-    property var velocityX: 0
-    property var velocityY: 0
+    property var ax: 0
+    property var ay: gravity
+    property var vx: 0
+    property var vy: 0
 
     // https://en.wikipedia.org/wiki/Verlet_integration#Velocity_Verlet
-    function update(deltaTime) {
-        console.log(deltaTime);
-        const newX = x + velocityX * deltaTime + accelX * deltaTime * deltaTime * 0.5;
-        const newY = y + velocityY * deltaTime + accelY * deltaTime * deltaTime * 0.5;
-        const newAccelX = 0;
-        const newAccelY = gravity;
-        const newVelocityX = velocityX + (accelX + newAccelX) * deltaTime * 0.5;
-        const newVelocityY = velocityY + (accelY + newAccelY) * deltaTime * 0.5;
+    function update(dt) {
+        const newX = x + vx * dt + 0.5 * ax * dt * dt;
+        const newY = y + vy * dt + 0.5 * ay * dt * dt;
+
+        const newax = 0;
+        const neway = gravity;
+
+        const newvx = vx + (ax + newax) * dt * 0.5;
+        const newvy = vy + (ay + neway) * dt * 0.5;
+
         x = newX;
         y = newY;
-        accelX = newAccelX;
-        accelY = newAccelY;
-        velocityX = newVelocityX;
-        velocityY = newVelocityY;
+        ax = newax;
+        ay = neway;
+        vx = newvx;
+        vy = newvy;
+
+        constrain();
+    }
+
+    function constrain() {
+        ax -= x;
+        ay -= y;
     }
 
     FrameAnimation {

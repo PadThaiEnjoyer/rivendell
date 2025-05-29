@@ -6,10 +6,11 @@ import "../"
 MouseArea {
     id: root
 
-    width: 26
-    height: 26
+    implicitWidth: 26
+    implicitHeight: 26
 
     hoverEnabled: true
+    acceptedButtons: Qt.LeftButton
 
     Image {
         anchors.fill: parent

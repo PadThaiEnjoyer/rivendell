@@ -11,6 +11,8 @@ MouseArea {
     implicitWidth: 26
     implicitHeight: 26
 
+    acceptedButtons: Qt.LeftButton
+
     Image {
         id: img
         anchors.fill: parent

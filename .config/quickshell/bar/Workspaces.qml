@@ -20,6 +20,8 @@ MouseArea {
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
+    acceptedButtons: Qt.NoButton
+
     onWheel: e => {
         e.accepted = true;
         const step = -Math.sign(e.angleDelta.y);
@@ -48,8 +50,10 @@ MouseArea {
                 property bool exists: workspace != null
                 property bool active: (root.monitor?.activeWorkspace ?? false) && root.monitor.activeWorkspace == workspace
 
-                width: 26
-                height: 26
+                implicitWidth: 26
+                implicitHeight: 26
+
+                acceptedButtons: Qt.LeftButton
 
                 onPressed: Hyprland.dispatch(`workspace ${wsIndex}`)
 
@@ -72,16 +76,12 @@ MouseArea {
                     }
                 }
 
-                property real animActive: active ? 1 : 0
-
-                property real animExists: exists ? 1 : 0
-
                 Rectangle {
                     id: fill
                     anchors.fill: parent
                     anchors.margins: 2
                     radius: width / 2
-                    color: parent.animExists ? "#C0DB4C" : "#59622D"
+                    color: wsItem.exists ? "#C0DB4C" : "#59622D"
                 }
                 Image {
                     anchors.fill: parent
@@ -94,8 +94,8 @@ MouseArea {
                     blur: 1.0
                     brightness: 0.3
                     blurEnabled: true
-                    visible: parent.animActive
-                    opacity: parent.animActive ? 1.0 : 0
+                    visible: wsItem.active
+                    opacity: wsItem.active ? 1.0 : 0
                     Behavior on opacity {
                         NumberAnimation {
                             duration: 100
