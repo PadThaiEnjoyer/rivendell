@@ -118,8 +118,8 @@ MouseArea {
         PopupWindow {
             id: popup
 
-            width: 500
-            height: popupContent.implicitHeight
+            implicitWidth: 500
+            implicitHeight: popupContent.implicitHeight + popupContent.anchors.margins * 2
 
             anchor.window: root.window
             anchor.rect.x: root.window.width
@@ -160,6 +160,7 @@ MouseArea {
                 id: popupContent
 
                 anchors.fill: parent
+                anchors.margins: 8
 
                 Connections {
                     target: MprisController
@@ -250,7 +251,7 @@ MouseArea {
                 SlideView {
                     id: trackStack
                     Layout.fillWidth: true
-                    implicitHeight: 170
+                    implicitHeight: 100
                     clip: animating || (lastFlicked?.contentX ?? 0) != 0
 
                     property Flickable lastFlicked
@@ -281,12 +282,12 @@ MouseArea {
                                 }
                             }
 
-                            ColumnLayout {
-                                id: trackContent
+                            RowLayout {
                                 anchors.fill: parent
+                                spacing: 8
 
-                                Item {
-                                    Layout.fillWidth: true
+                                Rectangle {
+                                    Layout.alignment: Qt.AlignVCenter
                                     implicitHeight: img.implicitHeight
                                     implicitWidth: img.implicitWidth
 
@@ -299,26 +300,35 @@ MouseArea {
                                     }
                                 }
 
-                                CenteredText {
-                                    Layout.topMargin: 20
-                                    text: track.title
-                                    font.pointSize: albumLabel.font.pointSize + 1
-                                }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignVCenter
 
-                                CenteredText {
-                                    id: albumLabel
-                                    Layout.topMargin: 18
-                                    text: track.album
-                                    opacity: 0.8
-                                }
+                                    Label {
+                                        text: flickable.track.title
+                                        font.pointSize: albumLabel.font.pointSize + 1
+                                        font.family: "BigBlueTermPlusNerdFont"
+                                        color: "white"
+                                        elide: Text.ElideRight
+                                        Layout.maximumWidth: Math.min(300, implicitWidth)
+                                    }
 
-                                CenteredText {
-                                    Layout.topMargin: 20
-                                    text: track.artist
-                                }
+                                    Label {
+                                        id: albumLabel
+                                        text: flickable.track.album
+                                        opacity: 0.8
+                                        font.family: "BigBlueTermPlusNerdFont"
+                                        color: "white"
+                                        Layout.maximumWidth: Math.min(300, implicitWidth)
+                                    }
 
-                                Item {
-                                    Layout.fillHeight: true
+                                    Label {
+                                        text: flickable.track.artist
+                                        opacity: 0.8
+                                        font.family: "BigBlueTermPlusNerdFont"
+                                        color: "white"
+                                        Layout.maximumWidth: Math.min(300, implicitWidth)
+                                    }
                                 }
                             }
                         }
