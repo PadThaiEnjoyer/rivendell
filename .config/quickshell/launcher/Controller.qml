@@ -314,16 +314,6 @@ Singleton {
                         }
                     }
                 }
-                PhysicsBody {}
-                Rope {
-                    anchors.fill: parent
-                    color: "transparent"
-                    anchorX: 100
-                    anchorY: 100
-
-                    pullX: 10
-                    pullY: 10
-                }
             }
             MultiEffect {
                 source: main

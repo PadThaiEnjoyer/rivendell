@@ -13,12 +13,10 @@ ShellRoot {
     Bar.Bar {
         id: bar
     }
-    //Bar.TooltipOverlay {
-    //    bar: bar
-    //}
     Notifs.NotifOverlay {
         bar: bar
     }
 
     Component.onCompleted: Launcher.Controller.init()
+    //Component.onCompleted: Launcher.Controller2.init()
 }
