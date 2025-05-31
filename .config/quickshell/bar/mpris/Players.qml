@@ -23,7 +23,11 @@ MouseArea {
     Layout.fillHeight: true
 
     acceptedButtons: Qt.RightButton
-    onClicked: popup.visible = !popup.visible
+    onClicked: () => {
+        if (enabled) {
+            popup.visible = !popup.visible;
+        }
+    }
 
     Item {
         id: widget
