@@ -24,7 +24,7 @@ MouseArea {
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton
 
-    enabled: MprisController.canChangeVolume
+    //enabled: MprisController.canChangeVolume
 
     opacity: enabled ? 1 : 0.5
 
@@ -59,8 +59,9 @@ MouseArea {
 
             visible: true
             anchor.window: root.bar
-            width: 150
+            width: 200
             height: 32
+            color: "#9B5B36"
             Connections {
                 target: root
                 function onXChanged() {
@@ -71,22 +72,50 @@ MouseArea {
             function updatePos() {
                 const pos = root.mapToGlobal(root.width / 2 - popup.width / 2, root.height);
                 popup.anchor.rect.x = pos.x;
-                popup.anchor.rect.y = pos.y;
+                popup.anchor.rect.y = pos.y + 5;
             }
 
-            Rectangle {
-                anchors.fill: parent
-                color: "#BE850E"
-            }
-            Rectangle {
-                anchors.fill: parent
-                color: "#3B253F"
-                anchors.margins: 4
+            Slider {
+                id: slider
 
-                Slider {
-                    anchors.fill: parent
-                    value: root.node.audio.volume
-                    onValueChanged: root.node.audio.volume = value
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    verticalCenter: parent.verticalCenter
+                }
+                anchors.margins: 5
+                from: 0
+                to: 1
+
+                value: root.node.audio.volume
+                onValueChanged: root.node.audio.volume = value
+
+                background: Rectangle {
+                    x: slider.leftPadding
+                    y: slider.topPadding + slider.availableHeight / 2 - height / 2
+                    implicitHeight: 16
+                    width: slider.availableWidth
+                    height: implicitHeight
+                    color: "#824524"
+                    opacity: node.audio.muted ? 0.5 : 1
+
+                    Rectangle {
+                        anchors.margins: 5
+                        x: anchors.leftMargin
+                        y: anchors.topMargin
+                        width: slider.visualPosition * (parent.width - anchors.leftMargin - anchors.rightMargin)
+                        height: parent.height - anchors.topMargin - anchors.bottomMargin
+                        color: "#8D804B"
+                    }
+                }
+
+                handle: Rectangle {
+                    x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+                    y: slider.topPadding + slider.availableHeight / 2 - height / 2
+                    implicitWidth: 12
+                    implicitHeight: 12
+                    rotation: 45
+                    color: "#8D804B"
                 }
             }
 

@@ -23,11 +23,9 @@ MouseArea {
     Layout.fillHeight: true
 
     acceptedButtons: Qt.RightButton
-    onClicked: () => {
-        if (enabled) {
-            popup.visible = !popup.visible;
-        }
-    }
+    onClicked: popup.visible = !popup.visible
+
+    onActivePlayerChanged: console.log("active player", activePlayer)
 
     Item {
         id: widget
@@ -236,7 +234,6 @@ MouseArea {
                                         sourceSize.width: 50
                                         sourceSize.height: 50
                                         cache: false
-
                                     }
                                 }
                             }
@@ -451,8 +448,9 @@ MouseArea {
                         color: "white"
                     }
 
-                    MediaSlider {
+                    Slider {
                         id: slider
+
                         property bool bindSlider: true
 
                         property real boundAnimStart: 0
@@ -460,33 +458,9 @@ MouseArea {
                         property real lastPosition: 0
                         property real lastLength: 0
                         property real boundPosition: {
-                            const ppos = root.activePlayer.position / root.activePlayer.length;
+                            const ppos = positionInfo.player.position / positionInfo.player.length;
                             const bpos = boundAnimStart;
                             return (ppos * boundAnimFactor) + (bpos * (1.0 - boundAnimFactor));
-                        }
-
-                        NumberAnimation {
-                            id: boundAnim
-                            target: slider
-                            property: "boundAnimFactor"
-                            from: 0
-                            to: 1
-                            duration: 600
-                            easing.type: Easing.OutExpo
-                        }
-
-                        Connections {
-                            target: player
-
-                            function onPositionChanged() {
-                                if (false && root.activePlayer.position == 0 && slider.lastPosition != 0 && !boundAnim.running) {
-                                    slider.boundAnimStart = slider.lastPosition / slider.lastLength;
-                                    boundAnim.start();
-                                }
-
-                                slider.lastPosition = root.activePlayer.position;
-                                slider.lastLength = root.activePlayer.length;
-                            }
                         }
 
                         Layout.fillWidth: true
@@ -494,7 +468,43 @@ MouseArea {
                         from: 0
                         to: 1
 
-                        onPressedChanged: {
+                        background: Rectangle {
+                            x: slider.leftPadding
+                            y: slider.topPadding + slider.availableHeight / 2 - height / 2
+                            implicitHeight: 24
+                            width: slider.availableWidth
+                            height: implicitHeight
+                            color: "#824524"
+
+                            Rectangle {
+                                anchors.margins: 8
+                                x: anchors.leftMargin
+                                y: anchors.topMargin
+                                width: slider.visualPosition * (parent.width - anchors.leftMargin - anchors.rightMargin)
+                                height: parent.height - anchors.topMargin - anchors.bottomMargin
+                                color: "#8D804B"
+                            }
+                        }
+
+                        handle: Rectangle {
+                            x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+                            y: slider.topPadding + slider.availableHeight / 2 - height / 2
+                            implicitWidth: 16
+                            implicitHeight: 16
+                            rotation: 45
+                            color: "#8D804B"
+                        }
+
+                        Connections {
+                            target: positionInfo.player
+
+                            function onPositionChanged() {
+                                slider.lastPosition = root.activePlayer.position;
+                                slider.lastLength = root.activePlayer.length;
+                            }
+                        }
+
+                        onPressedChanged: () => {
                             if (!pressed)
                                 root.activePlayer.position = value * root.activePlayer.length;
                             bindSlider = !pressed;
