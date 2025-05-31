@@ -7,16 +7,22 @@ import QtQuick.Layouts
 import "bar" as Bar
 import "notifs" as Notifs
 import "launcher" as Launcher
+import "screenshot" as Screenshot
 
 ShellRoot {
     Bg {}
+
     Bar.Bar {
         id: bar
     }
+
     Notifs.NotifOverlay {
         bar: bar
     }
 
-    Component.onCompleted: Launcher.Controller.init()
-    //Component.onCompleted: Launcher.Controller2.init()
+    Component.onCompleted: () => {
+        Launcher.Controller.init();
+        //Launcher.Controller2.init()
+        Screenshot.Controller.init();
+    }
 }

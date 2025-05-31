@@ -41,12 +41,12 @@ Singleton {
     }
 
     LazyLoader {
-        id: loader
         activeAsync: persist.launcherOpen
 
         PanelWindow {
             id: root
 
+            exclusionMode: ExclusionMode.Ignore
             anchors {
                 left: true
                 right: true
@@ -80,46 +80,43 @@ Singleton {
                     Rectangle {
                         id: searchContainer
                         Layout.fillWidth: true
-                        implicitHeight: searchbox.implicitHeight + 10
+                        implicitHeight: search.implicitHeight + 10
                         color: Globals.isDarkTheme ? "#44000000" : "#11000000"
 
-                        RowLayout {
-                            id: searchbox
-                            anchors.fill: parent
-                            anchors.margins: 5
+                        TextInput {
+                            id: search
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.leftMargin: 4
+                            color: Globals.isDarkTheme ? "#D6C8A6" : "#403D3B"
 
-                            TextInput {
-                                id: search
-                                Layout.fillWidth: true
-                                color: Globals.isDarkTheme ? "#D6C8A6" : "#403D3B"
+                            font.family: "BigBlueTermPlusNerdFont"
 
-                                font.family: "BigBlueTermPlusNerdFont"
+                            focus: true
+                            Keys.forwardTo: [list]
+                            Keys.onEscapePressed: persist.launcherOpen = false
 
-                                focus: true
-                                Keys.forwardTo: [list]
-                                Keys.onEscapePressed: persist.launcherOpen = false
-
-                                Keys.onPressed: event => {
-                                    if (event.modifiers & Qt.ControlModifier) {
-                                        if (event.key == Qt.Key_J) {
-                                            list.currentIndex = list.currentIndex == list.count - 1 ? 0 : list.currentIndex + 1;
-                                            event.accepted = true;
-                                        } else if (event.key == Qt.Key_K) {
-                                            list.currentIndex = list.currentIndex == 0 ? list.count - 1 : list.currentIndex - 1;
-                                            event.accepted = true;
-                                        }
+                            Keys.onPressed: event => {
+                                if (event.modifiers & Qt.ControlModifier) {
+                                    if (event.key == Qt.Key_J) {
+                                        list.currentIndex = list.currentIndex == list.count - 1 ? 0 : list.currentIndex + 1;
+                                        event.accepted = true;
+                                    } else if (event.key == Qt.Key_K) {
+                                        list.currentIndex = list.currentIndex == 0 ? list.count - 1 : list.currentIndex - 1;
+                                        event.accepted = true;
                                     }
                                 }
+                            }
 
-                                onAccepted: {
-                                    if (list.currentItem) {
-                                        list.currentItem.clicked(null);
-                                    }
+                            onAccepted: {
+                                if (list.currentItem) {
+                                    list.currentItem.clicked(null);
                                 }
+                            }
 
-                                onTextChanged: {
-                                    list.currentIndex = 0;
-                                }
+                            onTextChanged: {
+                                list.currentIndex = 0;
                             }
                         }
                     }
