@@ -225,14 +225,18 @@ MouseArea {
                                         anchors.fill: parent
                                         anchors.margins: 0
                                         source: {
+                                            // So janky xD
+                                            if (modelData.identity == "Brave") {
+                                                return "/opt/brave-bin/product_logo_64.png";
+                                            }
                                             const entry = DesktopEntries.byId(modelData.desktopEntry);
-                                            console.log(`ent ${entry} id ${modelData.desktopEntry}`);
                                             return Quickshell.iconPath(entry?.icon);
                                         }
 
                                         sourceSize.width: 50
                                         sourceSize.height: 50
                                         cache: false
+
                                     }
                                 }
                             }
