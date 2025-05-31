@@ -57,14 +57,22 @@ Singleton {
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
             WlrLayershell.namespace: "shell:screenshot"
 
+            Process {
+                id: cmd
+                running: false
+                onExited: persist.isOpen = false
+            }
+
             contentItem {
                 focus: true
                 Keys.onEscapePressed: persist.isOpen = false
-                Keys.onEnterPressed: persist.isOpen = false
-            }
 
-            readonly property var screenW: 1920
-            readonly property var screenH: 1080
+                // Keys.onReturnPressed: () => {
+                //     cmd.command = ["sh", "-c", `grim -g "${Math.ceil(root.top)},${Math.ceil(root.left)} ${Math.floor(root.right - root.left)}x${Math.floor(root.bottom - root.top)}" - | wl-copy`];
+                //     console.log(cmd.command);
+                //     cmd.running = true;
+                // }
+            }
 
             property var left: 0
             property var top: 0
@@ -75,33 +83,75 @@ Singleton {
                 id: canvas
                 anchors.fill: parent
 
+                readonly property var borderExtendX: 56
+                readonly property var borderExtendY: 48
+                readonly property var borderWidthH: 12
+                readonly property var borderWidthV: 18
+
                 onPaint: {
                     var ctx = getContext("2d");
                     ctx.reset();
-                    ctx.fillStyle = "#44000000";
 
-                    //bg
+                    // Background
+                    ctx.fillStyle = "#44000000";
                     ctx.fillRect(0, 0, root.width, root.height);
 
-                    //rect
+                    // Border
+                    ctx.fillStyle = "#824524";
+                    ctx.fillRect(root.left - borderExtendX, root.top - borderWidthH, root.right - root.left + borderExtendX * 2, borderWidthH);
+                    ctx.fillRect(root.left - borderExtendX, root.bottom, root.right - root.left + borderExtendX * 2, borderWidthH);
+                    ctx.fillRect(root.left - borderWidthV, root.top - borderExtendY, borderWidthV, root.bottom - root.top + borderExtendY * 2);
+                    ctx.fillRect(root.right, root.top - borderExtendY, borderWidthV, root.bottom - root.top + borderExtendY * 2);
+
+                    // Rect
                     ctx.clearRect(root.left, root.top, root.right - root.left, root.bottom - root.top);
                 }
             }
 
+            Rope {
+                id: topLeftRope
+                anchors.fill: parent
+                start: Qt.vector2d(0, 0)
+                end: Qt.vector2d(0, 0)
+            }
+            Rope {
+                id: topRightRope
+                anchors.fill: parent
+                start: Qt.vector2d(0, 0)
+                end: Qt.vector2d(0, 0)
+            }
+            Rope {
+                id: bottomRightRope
+                anchors.fill: parent
+                start: Qt.vector2d(0, 0)
+                end: Qt.vector2d(0, 0)
+            }
+            Rope {
+                id: bottomLeftRope
+                anchors.fill: parent
+                start: Qt.vector2d(0, 0)
+                end: Qt.vector2d(0, 0)
+            }
+
+            RopeTie {
+                x: root.left - width / 2
+                y: root.top - height / 2
+            }
+            RopeTie {
+                x: root.right - width / 2
+                y: root.top - height / 2
+            }
+            RopeTie {
+                x: root.right - width / 2
+                y: root.bottom - height / 2
+            }
+            RopeTie {
+                x: root.left - width / 2
+                y: root.bottom - height / 2
+            }
+
             MouseArea {
                 anchors.fill: parent
-
-                Rope2 {
-                    id: topLeftRope
-                    anchors.fill: parent
-                    start: Qt.vector2d(0, 0)
-                    end: Qt.vector2d(0, 0)
-                }
-                // Rope2 {
-                //     anchors.fill: parent
-                //     start: Qt.vector2d(root.implicitWidth, 0)
-                //     end: Qt.vector2d(1920 / 2, 1080 / 2)
-                // }
 
                 onPressed: e => {
                     root.left = e.x;
@@ -126,29 +176,46 @@ Singleton {
 
             onLeftChanged: () => {
                 canvas.requestPaint();
-                topLeftRope.start = Qt.vector2d(0, 0);
                 topLeftRope.end = Qt.vector2d(left, top);
+                bottomLeftRope.end = Qt.vector2d(left, bottom);
             }
             onTopChanged: () => {
                 canvas.requestPaint();
-                topLeftRope.start = Qt.vector2d(left, top);
                 topLeftRope.end = Qt.vector2d(left, top);
+                topRightRope.end = Qt.vector2d(right, top);
             }
             onRightChanged: () => {
                 canvas.requestPaint();
+                topRightRope.end = Qt.vector2d(right, top);
+                bottomRightRope.end = Qt.vector2d(right, bottom);
             }
             onBottomChanged: () => {
                 canvas.requestPaint();
+                bottomRightRope.end = Qt.vector2d(right, bottom);
+                bottomLeftRope.end = Qt.vector2d(left, bottom);
             }
 
             onWidthChanged: () => {
                 left = width / 2;
                 right = width / 2;
+
+                topRightRope.start = Qt.vector2d(width, 0);
+                bottomRightRope.start = Qt.vector2d(width, height);
             }
             onHeightChanged: () => {
                 top = height / 2;
                 bottom = height / 2;
+
+                bottomRightRope.start = Qt.vector2d(width, height);
+                bottomLeftRope.start = Qt.vector2d(0, height);
             }
         }
+    }
+
+    component RopeTie: Image {
+        width: 48
+        height: 48
+        source: "/home/zac/assets/rope-tie.png"
+        smooth: false
     }
 }

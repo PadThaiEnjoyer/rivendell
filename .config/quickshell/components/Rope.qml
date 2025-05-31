@@ -1,191 +1,96 @@
 import QtQuick
-import Quickshell
-import Quickshell.Io
-import Quickshell.Wayland
-import Quickshell.Hyprland
 import QtQuick.Shapes
 
-import "root:/"
+Item {
+    id: root
 
-Rectangle {
-    id: ropeRect
+    required property vector2d start
+    required property vector2d end
 
-    property int anchorX: 0
-    property int anchorY: 0
+    property double segmentCount: 8
+    readonly property double segmentLen: 50
 
-    property int pullX: 100
-    property int pullY: 100
+    readonly property Component p: PathLine {
+        property vector2d pos
+        property vector2d prevPos: pos
+        property vector2d acc
 
-    property int segments: 10
-    property int segment_length: 5
-
-    anchors.fill: parent
+        x: pos.x
+        y: pos.y
+    }
+    readonly property double gravity: 5000
+    readonly property int constraintRunCount: 40
 
     Shape {
-        id: dots
-        width: parent.width
-        height: parent.height
-        anchors.centerIn: parent
+        id: shape
+        anchors.fill: parent
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            id: path
+            capStyle: ShapePath.RoundCap
+            strokeColor: "#DAC99B"
+            strokeWidth: 10
+            fillColor: "transparent"
+        }
     }
 
-    Shape {
-        id: rope
-        width: parent.width
-        height: parent.height
-        anchors.centerIn: parent
-        preferredRendererType: Shape.CurveRenderer
-
-        // property int segments: 10;
-        // property int segment_length: 5;
-
-        Instantiator {
-            model: ropeRect.segments
-            onObjectAdded: (index, pathCurve) => {
-                pathCurves.pathElements.push(pathCurve);
-            }
-            delegate: PathCurve {
-                property int index: model.index
-                x: 500
-                y: 500
-            }
+    Component.onCompleted: () => {
+        // Create the points
+        const xInc = (end.x - start.x) / segmentCount;
+        const yInc = (end.y - start.y) / segmentCount;
+        let i = 0;
+        while (i < segmentCount) {
+            path.pathElements.push(p.createObject(root, {
+                pos: start.plus(Qt.vector2d(xInc * i, yInc * i)),
+                acc: Qt.vector2d(0, root.gravity)
+            }));
+            i++;
         }
 
-        ShapePath {
-            id: pathCurves
-            strokeColor: Colors.primary
-            fillColor: "transparent"
-            strokeWidth: 6
-            startX: ropeRect.anchorX
-            startY: ropeRect.anchorY
-        }
+        // Set up the first and last points
+        path.pathElements[0].acc.y = 0;
+        path.pathElements[segmentCount - 1].acc.y = 0;
 
-        ShapePath {
-            id: dotPath
+        path.startX = path.pathElements[0].x;
+        path.startY = path.pathElements[0].y;
+    }
 
-            PathAngleArc {
-                id: startPoint
-                property int index: -1
+    FrameAnimation {
+        running: true
+        onTriggered: () => {
+            const dt = frameTime;
 
-                property double dx: 0
-                property double dy: 0
-
-                property double vx: 0
-                property double vy: 0
-
-                onCenterXChanged: {
-                    pathCurves.startX = centerX;
-                }
-
-                onCenterYChanged: {
-                    pathCurves.startY = centerY;
-                }
-
-                centerX: ropeRect.anchorX
-                centerY: ropeRect.anchorY
-                radiusX: 3
-                radiusY: 3
-                startAngle: 0
-                sweepAngle: 360
+            for (const p of path.pathElements.slice(1, root.segmentCount - 2)) {
+                // https://en.wikipedia.org/wiki/Verlet_integration
+                const newPos = p.pos.times(2.0).minus(p.prevPos).plus(p.acc.times(dt * dt));
+                p.prevPos = p.pos;
+                p.pos = newPos;
             }
-        }
 
-        Timer {
-            interval: 1000 / 60
-            running: true
-            repeat: true
+            for (let i = 0; i < root.segmentCount - 1; i++) {
+                const cur = path.pathElements[i];
+                const next = path.pathElements[i + 1];
 
-            onTriggered: {
-                for (var i = ropeRect.segments; i > 0; i--) {
-                    var point = dotPath.pathElements[i];
-                    var line = pathCurves.pathElements[i - 1];
-
-                    var prev = dotPath.pathElements[i - 1];
-
-                    var prevDx = prev.centerX - point.centerX;
-                    var prevDy = prev.centerY - point.centerY;
-
-                    var prevDist = Math.sqrt(Math.pow(prevDx, 2) + Math.pow(prevDy, 2));
-                    var prevExtend = prevDist - ropeRect.segment_length;
-
-                    var vx = (prevDx / prevDist) * prevExtend;
-                    var vy = (prevDy / prevDist) * prevExtend + 9.8;
-
-                    // if vx is nan
-                    if (isNaN(vx)) {
-                        vx = 0;
-                    }
-                    if (isNaN(vy)) {
-                        vy = 0;
-                    }
-
-                    // print(i,"point.vx",point.vx,"point.vy",point.vy,"vx",vx,"vy",vy)
-
-                    if (i < ropeRect.segments - 3) {
-                        var next = dotPath.pathElements[i + 1];
-
-                        var nextDx = next.centerX - point.centerX;
-                        var nextDy = next.centerY - point.centerY;
-
-                        var nextDist = Math.sqrt(Math.pow(nextDx, 2) + Math.pow(nextDy, 2));
-                        var nextExtend = nextDist - ropeRect.segment_length;
-
-                        vx += (nextDx / nextDist) * nextExtend;
-                        vy += (nextDy / nextDist) * nextExtend;
+                // Keep fixed distance between segments
+                for (let j = 0; j < root.constraintRunCount; j++) {
+                    const toNext = next.pos.minus(cur.pos);
+                    const distToNext = toNext.length();
+                    const error = root.segmentLen - distToNext;
+                    const pull = toNext.times(1.0 / distToNext).times(error).times(0.1);
+                    if (i != 0) {
+                        cur.pos = cur.pos.minus(pull.times(0.5));
+                        next.pos = next.pos.plus(pull.times(0.5));
                     } else {
-                        var toX = ropeRect.pullX;
-                        var toY = ropeRect.pullY;
-
-                        var toDist = Math.sqrt(Math.pow(toX - prev.centerX, 2) + Math.pow(toY - prev.centerY, 2));
-                        // var centerToDist = Math.sqrt(Math.pow(ropeRect.anchorX - toX, 2) + Math.pow(ropeRect.anchorY - toY, 2))
-                        point.centerX = toX;
-                        point.centerY = toY;
+                        next.pos = next.pos.plus(pull);
                     }
-
-                    point.vx = point.vx * 0.5 + vx * 0.45;
-                    point.vy = point.vy * 0.5 + vy * 0.45;
-
-                    point.centerX += point.vx;
-                    point.centerY += point.vy;
                 }
-                // print()
             }
-        }
 
-        Instantiator {
-            model: ropeRect.segments
-            onObjectAdded: (index, pathCurve) => {
-                dotPath.pathElements.push(pathCurve);
-            }
-            delegate: PathAngleArc {
-                id: points
-                property int index: model.index
+            path.pathElements[0].pos = root.start;
+            path.pathElements[root.segmentCount - 1].pos = root.end;
 
-                property double dx: 0
-                property double dy: 0
-
-                property double vx: 0
-                property double vy: 0
-
-                onCenterXChanged: {
-                    pathCurves.pathElements[index].x = centerX;
-                }
-
-                onCenterYChanged: {
-                    pathCurves.pathElements[index].y = centerY;
-                }
-
-                Component.onCompleted: {
-                    pathCurves.pathElements[index].x = centerX;
-                    pathCurves.pathElements[index].y = centerY;
-                }
-
-                centerX: anchorX + index
-                centerY: anchorY + index
-                radiusX: 1
-                radiusY: 1
-                startAngle: 0
-                sweepAngle: 360
-            }
+            path.startX = path.pathElements[0].x;
+            path.startY = path.pathElements[0].y;
         }
     }
 }
