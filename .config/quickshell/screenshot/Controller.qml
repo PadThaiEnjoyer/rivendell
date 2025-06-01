@@ -67,11 +67,12 @@ Singleton {
                 focus: true
                 Keys.onEscapePressed: persist.isOpen = false
 
-                // Keys.onReturnPressed: () => {
-                //     cmd.command = ["sh", "-c", `grim -g "${Math.ceil(root.top)},${Math.ceil(root.left)} ${Math.floor(root.right - root.left)}x${Math.floor(root.bottom - root.top)}" - | wl-copy`];
-                //     console.log(cmd.command);
-                //     cmd.running = true;
-                // }
+                Keys.onReturnPressed: () => {
+                    //cmd.command = ["sh", "-c", `grim -g "${Math.ceil(root.top)},${Math.ceil(root.left)} ${Math.floor(root.right - root.left)}x${Math.floor(root.bottom - root.top)}" - | wl-copy`];
+                    cmd.command = ["notify-send", "Screenshot copied", "You took a screenshot and it was copied to your clipboard."];
+                    console.log(cmd.command);
+                    cmd.running = true;
+                }
             }
 
             property var left: 0

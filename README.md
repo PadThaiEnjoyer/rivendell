@@ -1,3 +1,15 @@
+# 𝕽𝖎𝖛𝖊𝖓𝖉𝖊𝖑𝖑
+
+<img src="thumbnail.png" width="700">
+
+Featuring two plugins I wrote (imgborders and ipc-closewindowv2).
+
+Pretty much "everything" was written during the course of the competition. Tho I didn't have time to write the firmware, the bootloader, the kernel, the OS, the drivers, the filesystem, the shell, the coreutils, the terminal, the shell toolkit, and most other stuff. I'm also using hardware that someone else manufactured.
+
+Many late nights and a lot of learning went into this. Hyprland-plugins was a really useful starting place for writing the plugins, and outfoxxed's Quickshell config was also a handy reference. Also thanks to the fellows in rice-discussion.
+
+God bless you.
+
 # Deps
 
 - a cpu, gpu, motherboard, monitor, keyboard, probably a network adapter of some sort, etc.

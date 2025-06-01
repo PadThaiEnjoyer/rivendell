@@ -25,8 +25,6 @@ MouseArea {
     acceptedButtons: Qt.RightButton
     onClicked: popup.visible = !popup.visible
 
-    onActivePlayerChanged: console.log("active player", activePlayer)
-
     Item {
         id: widget
         anchors.fill: parent
@@ -227,9 +225,13 @@ MouseArea {
                                             if (modelData.identity == "Brave") {
                                                 return "/opt/brave-bin/product_logo_64.png";
                                             }
+                                            if (modelData.identity.startsWith("MPD")) {
+                                                return "/home/zac/assets/mpd.png";
+                                            }
                                             const entry = DesktopEntries.byId(modelData.desktopEntry);
                                             return Quickshell.iconPath(entry?.icon);
                                         }
+                                        smooth: false
 
                                         sourceSize.width: 50
                                         sourceSize.height: 50
@@ -292,14 +294,17 @@ MouseArea {
                                 spacing: 8
 
                                 Rectangle {
-                                    Layout.alignment: Qt.AlignVCenter
-                                    implicitHeight: img.implicitHeight
-                                    implicitWidth: img.implicitWidth
+                                    Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+                                    implicitHeight: 128
+                                    implicitWidth: 128
+                                    color: "transparent"
 
                                     Image {
                                         id: img
-                                        anchors.centerIn: parent
-                                        source: flickable.track.artUrl ?? ""
+                                        anchors.fill: parent
+                                        fillMode: Image.PreserveAspectCrop
+                                        visible: flickable.track.artUrl != ""
+                                        source: flickable.track.artUrl
                                         cache: false
                                         asynchronous: true
                                     }
