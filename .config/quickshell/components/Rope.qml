@@ -8,7 +8,9 @@ Item {
     required property vector2d end
 
     property double segmentCount: 8
-    readonly property double segmentLen: 50
+    property double segmentLen: 50
+
+    property alias color: path.strokeColor
 
     readonly property Component p: PathLine {
         property vector2d pos
