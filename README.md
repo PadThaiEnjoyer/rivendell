@@ -18,15 +18,17 @@ God bless you.
 - wireplumber, pipewire, pipewire-jack, pipewire-alsa, pipewire-pulse
 - xdg-desktop-portal-hyprland, xdg-desktop-portal-gtk
 - zsh
-- quickshell
+- quickshell, qt6-5compat
 - upower
 - kitty
 - ttf-bigblueterminal-nerd
 - brightnessctl
 - sox
+- socat
 - nvim
 - hyprshot
 - hyprpicker
+- mpd, mpd-mpris, mpc
 
 ## Plugins
 
@@ -46,3 +48,7 @@ hyprpm enable imgborders
 
 Clone the dotfiles and launch Hyprland. Unless your name is also zac, you'll probably need to go through all the config files and change `/home/zac/thing` to `/home/yourhome/thing`.
 
+# Attributions
+
+Wallpaper: https://www.artstation.com/artwork/zOWqld
+I think everything else was drawn by me
