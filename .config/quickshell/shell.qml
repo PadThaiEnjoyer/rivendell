@@ -8,6 +8,7 @@ import "bar" as Bar
 import "notifs" as Notifs
 import "launcher" as Launcher
 import "screenshot" as Screenshot
+import "lock" as Lock
 
 ShellRoot {
     Bg {}
@@ -19,6 +20,8 @@ ShellRoot {
     Notifs.NotifOverlay {
         bar: bar
     }
+
+    Lock.Controller {}
 
     Component.onCompleted: () => {
         Launcher.Controller.init();
