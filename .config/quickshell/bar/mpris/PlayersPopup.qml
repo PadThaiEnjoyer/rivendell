@@ -22,6 +22,10 @@ PopupWindow {
     //implicitHeight: popupContent.implicitHeight + popupContent.anchors.margins * 2
     implicitHeight: 800
 
+    mask: Region {
+        item: wrapper
+    }
+
     color: "transparent"
 
     property Scope positionInfo: Scope {
