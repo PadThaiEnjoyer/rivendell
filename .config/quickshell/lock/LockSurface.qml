@@ -85,6 +85,9 @@ Rectangle {
         }
     }
 
+    // Enter anim
+    // ------------
+
     // Screencopy anim
     NumberAnimation {
         target: screencopy
@@ -104,7 +107,7 @@ Rectangle {
             property: "anchors.verticalCenterOffset"
             to: -150
             duration: 500
-            easing.type: Easing.OutBounce
+            easing.type: Easing.OutBack
         }
         PauseAnimation {
             duration: 200
@@ -171,6 +174,78 @@ Rectangle {
         }
     }
 
+    // Exit anim
+    // ------------
+
+    // Screencopy anim
+    SequentialAnimation {
+        id: screencopyAnimExit
+        running: false
+        PropertyAction {
+            target: chestInFront
+            property: "visible"
+            value: true
+        }
+        NumberAnimation {
+            target: screencopy
+            property: "anchors.verticalCenterOffset"
+            to: -150
+            duration: 200
+            easing.type: Easing.OutBack
+        }
+        PropertyAction {
+            target: chestInFront
+            property: "visible"
+            value: false
+        }
+        NumberAnimation {
+            target: screencopy
+            property: "anchors.verticalCenterOffset"
+            to: 0
+            duration: 400
+            easing.type: Easing.OutBack
+        }
+        NumberAnimation {
+            target: screencopy
+            property: "width"
+            to: 1920
+            duration: 400
+            easing.type: Easing.OutBack
+            running: true
+        }
+        onFinished: () => root.context.unlocked()
+    }
+
+    // Chest anim
+    SequentialAnimation {
+        id: chestAnimExit
+        running: false
+        PropertyAction {
+            target: chest
+            property: "sourceClipRect.x"
+            value: 32
+        }
+        PropertyAction {
+            target: screencopy
+            property: "visible"
+            value: true
+        }
+        NumberAnimation {
+            target: chest
+            property: "anchors.verticalCenterOffset"
+            to: -50
+            duration: 100
+            easing.type: Easing.OutBack
+        }
+        NumberAnimation {
+            target: chest
+            property: "anchors.verticalCenterOffset"
+            to: 0
+            duration: 200
+            easing.type: Easing.OutBack
+        }
+    }
+
     TextField {
         id: passwordBox
 
@@ -183,7 +258,7 @@ Rectangle {
         }
 
         focus: true
-        enabled: !screencopyAnim.running && !chestAnim.running && !root.context.unlockInProgress
+        enabled: !screencopyAnim.running && !chestAnim.running && !screencopyAnimExit.running && !chestAnimExit.running && !root.context.unlockInProgress
         opacity: 0
         echoMode: TextInput.Password
         inputMethodHints: Qt.ImhSensitiveData
@@ -195,16 +270,22 @@ Rectangle {
 
         Connections {
             target: root.context
+
             function onUnlockInProgressChanged() {
                 if (root.context.unlockInProgress == false) {
                     passwordBox.text = "";
                 }
+            }
+
+            function onPamSuccess() {
+                screencopyAnimExit.running = true;
+                chestAnimExit.running = true;
             }
         }
     }
 
     // Button {
     //     text: "Its not working, let me out"
-    //     onClicked: context.unlocked()
+    //     onClicked: root.context.unlocked()
     // }
 }

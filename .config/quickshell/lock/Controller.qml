@@ -6,7 +6,7 @@ import QtQuick
 Scope {
     WlSessionLock {
         id: lock
-        locked: true
+        locked: false
 
         WlSessionLockSurface {
             id: lockSurface

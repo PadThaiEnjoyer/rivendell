@@ -50,5 +50,6 @@ Clone the dotfiles and launch Hyprland. Unless your name is also zac, you'll pro
 
 # Attributions
 
-Wallpaper: https://www.artstation.com/artwork/zOWqld
+Wallpaper: https://www.artstation.com/artwork/zOWqld\
+Chest on lockscreen: https://franjatesa.itch.io/free-rpgmaker-chests\
 I think everything else was drawn by me
