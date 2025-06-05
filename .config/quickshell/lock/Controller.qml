@@ -1,9 +1,19 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 
 Scope {
+    IpcHandler {
+        target: "lockscreen"
+
+        function lock(): void {
+            lock.locked = true;
+        }
+    }
+
     WlSessionLock {
         id: lock
         locked: false

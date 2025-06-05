@@ -7,7 +7,7 @@ import QtQuick.Controls.Fusion
 import Quickshell.Wayland
 import Quickshell
 import Quickshell.Io
-import QtQuick
+import Qt5Compat.GraphicalEffects
 
 Rectangle {
     id: root
@@ -37,10 +37,11 @@ Rectangle {
                 delegate: Rectangle {
                     id: r
                     required property var modelData
-                    color: "#6BCBF3"
+                    color: root.context.showFailure ? "#D6568F" : "#6BCBF3"
                     implicitWidth: 31
                     implicitHeight: 31
                     MultiEffect {
+                        id: glow
                         source: parent
                         anchors.fill: parent
                         brightness: passwordBox.length > r.modelData ? 0.7 : 0
@@ -48,19 +49,6 @@ Rectangle {
                         blurEnabled: true
                     }
                 }
-            }
-        }
-
-        ColumnLayout {
-            anchors {
-                horizontalCenter: parent.horizontalCenter
-                top: parent.verticalCenter
-            }
-
-            Label {
-                visible: root.context.showFailure
-                text: "Incorrect password"
-                color: "red"
             }
         }
 
@@ -262,6 +250,12 @@ Rectangle {
         opacity: 0
         echoMode: TextInput.Password
         inputMethodHints: Qt.ImhSensitiveData
+
+        onTextChanged: () => {
+            if (text != "") {
+                root.context.showFailure = false;
+            }
+        }
 
         onAccepted: () => {
             root.context.currentText = text;
