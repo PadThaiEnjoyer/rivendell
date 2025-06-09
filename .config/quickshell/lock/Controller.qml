@@ -1,3 +1,4 @@
+pragma Singleton
 pragma ComponentBehavior: Bound
 
 import Quickshell
@@ -33,5 +34,9 @@ Scope {
     Lock.Context {
         id: lockContext
         onUnlocked: lock.locked = false
+    }
+
+    // Empty function to define first reference to singleton
+    function init() {
     }
 }

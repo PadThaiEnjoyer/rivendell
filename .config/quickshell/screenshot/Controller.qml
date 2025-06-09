@@ -1,3 +1,4 @@
+pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -5,7 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "." as Screenshot
 
-Scope {
+Singleton {
     id: root
     property bool isOpen: false
 
@@ -30,5 +31,9 @@ Scope {
         Screenshot.Overlay {
             controller: root
         }
+    }
+
+    // Empty function to define first reference to singleton
+    function init() {
     }
 }

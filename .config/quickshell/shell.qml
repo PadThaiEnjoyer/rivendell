@@ -17,9 +17,9 @@ ShellRoot {
         bar: bar
     }
 
-    Lock.Controller {}
-
-    Screenshot.Controller {}
-
-    Launcher.Controller {}
+    Component.onCompleted: () => {
+        Launcher.Controller.init();
+        Screenshot.Controller.init();
+        Lock.Controller.init();
+    }
 }
