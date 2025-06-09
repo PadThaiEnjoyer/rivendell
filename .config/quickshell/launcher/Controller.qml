@@ -1,10 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
-import "."
+import "." as Launcher
 
 Scope {
     id: root
@@ -28,7 +27,7 @@ Scope {
 
     LazyLoader {
         active: root.isOpen
-        Overlay {
+        Launcher.Overlay {
             controller: root
         }
     }

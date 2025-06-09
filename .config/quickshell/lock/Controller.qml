@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
+import "." as Lock
 
 Scope {
     IpcHandler {
@@ -21,7 +22,7 @@ Scope {
         WlSessionLockSurface {
             id: lockSurface
             color: "transparent"
-            LockSurface {
+            Lock.Surface {
                 anchors.fill: parent
                 screen: lockSurface.screen
                 context: lockContext
@@ -29,7 +30,7 @@ Scope {
         }
     }
 
-    LockContext {
+    Lock.Context {
         id: lockContext
         onUnlocked: lock.locked = false
     }

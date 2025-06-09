@@ -1,9 +1,5 @@
 import Quickshell
-import Quickshell.Io
-import Quickshell.Wayland
 import QtQuick
-import QtQuick.Effects
-import QtQuick.Layouts
 import "bar" as Bar
 import "notifs" as Notifs
 import "launcher" as Launcher
@@ -17,7 +13,7 @@ ShellRoot {
         id: bar
     }
 
-    Notifs.NotifOverlay {
+    Notifs.Overlay {
         bar: bar
     }
 

@@ -1,18 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
-import QtQuick.Shapes
-import QtQuick.Layouts
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Widgets
-import Quickshell.Services.SystemTray
-import QtQuick.Particles
-import Qt5Compat.GraphicalEffects
-import ".."
 import "../components"
 
 // TODO: make configurable: cursor visibility, screen freeze

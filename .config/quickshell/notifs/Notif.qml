@@ -1,10 +1,8 @@
 // This is all the behaviour and animations for the notification
 
 import QtQuick
-import Quickshell
 import Quickshell.Io
-import Quickshell.Services.Notifications
-import "."
+import "." as Notifs
 
 Item {
     id: root
@@ -101,7 +99,7 @@ Item {
     implicitHeight: display.height
     anchors.fill: display
 
-    NotifDisplay {
+    Notifs.Display {
         id: display
         notif: root.notif
         x: root.initialX
