@@ -29,6 +29,7 @@ God bless you.
 - hyprshot
 - hyprpicker
 - mpd, mpd-mpris, mpc
+- hypridle
 
 ## Plugins
 
