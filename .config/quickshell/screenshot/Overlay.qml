@@ -15,6 +15,7 @@ import Qt5Compat.GraphicalEffects
 import ".."
 import "../components"
 
+// TODO: make configurable: cursor visibility, screen freeze
 PanelWindow {
     id: root
 
@@ -32,7 +33,6 @@ PanelWindow {
     WlrLayershell.namespace: "shell:screenshot"
 
     visible: screencopy.hasContent
-    // TODO: make this configurable
     ScreencopyView {
         id: screencopy
         captureSource: root.screen
@@ -43,6 +43,12 @@ PanelWindow {
     Process {
         id: cmd
         running: false
+        onExited: notifyCmd.running = true
+    }
+    Process {
+        id: notifyCmd
+        command: ["notify-send", "\"Screenshot copied\"", "\"The screenshot was copied to your clipboard\""]
+        running: false
         onExited: root.controller.isOpen = false
     }
 
@@ -51,9 +57,11 @@ PanelWindow {
         Keys.onEscapePressed: root.controller.isOpen = false
 
         Keys.onReturnPressed: () => {
-            const x = Math.ceil(root.mapToGlobal(root.top));
-            cmd.command = ["sh", "-c", `(grim -g "${Math.ceil(root.top)},${Math.ceil(root.left)} ${Math.floor(root.right - root.left)}x${Math.floor(root.bottom - root.top)}" - | wl-copy) && notify-send "Screenshot copied" "The screenshot was copied to your clipboard"`];
-            console.log(cmd.command);
+            const x = Math.ceil(root.left);
+            const y = Math.ceil(root.top);
+            const w = Math.floor(root.right - root.left);
+            const h = Math.floor(root.bottom - root.top);
+            cmd.command = ["sh", "-c", `grim -g "${x},${y} ${w}x${h}" - | wl-copy`];
             cmd.running = true;
         }
     }
@@ -146,14 +154,10 @@ PanelWindow {
         onPositionChanged: e => {
             if (e.x > root.left) {
                 root.right = e.x;
-            } else {
-                root.left = e.x;
             }
 
             if (e.y > root.top) {
                 root.bottom = e.y;
-            } else {
-                root.top = e.y;
             }
         }
     }
