@@ -26,7 +26,7 @@ God bless you.
 - sox
 - socat
 - nvim
-- hyprshot
+- grim
 - hyprpicker
 - mpd, mpd-mpris, mpc
 - hypridle
