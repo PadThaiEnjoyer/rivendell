@@ -25,7 +25,5 @@ ShellRoot {
 
     Screenshot.Controller {}
 
-    Component.onCompleted: () => {
-        Launcher.Controller.init();
-    }
+    Launcher.Controller {}
 }
