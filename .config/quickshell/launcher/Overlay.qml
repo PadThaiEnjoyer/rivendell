@@ -251,7 +251,7 @@ PanelWindow {
 
                     onClicked: {
                         modelData.execute();
-                        root.controller.launcherOpen = false;
+                        root.controller.isOpen = false;
                     }
 
                     RowLayout {
