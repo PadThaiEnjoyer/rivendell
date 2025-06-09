@@ -1,5 +1,3 @@
-#precmd() { print -rP "" }
-#PROMPT="%B☧%b %~ "
 PROMPT="%~ "
 
 HISTFILE=~/.zsh_history
@@ -13,7 +11,6 @@ zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS}
 
 alias ls="ls -a --color=auto"
 alias grep="grep --color=auto"
-alias mc="cd ~/code/minecraftty && ./zig-out/bin/minecraftty"
 
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
