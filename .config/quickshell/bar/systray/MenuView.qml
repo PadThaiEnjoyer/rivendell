@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.DBusMenu
-import "../.."
 
 ColumnLayout {
     id: root
@@ -61,26 +59,15 @@ ColumnLayout {
             }
 
             property var separator: Component {
-                Item {
-                    implicitWidth: seprect.width + 6
-
-                    Rectangle {
-                        id: seprect
-
-                        anchors {
-                            verticalCenter: parent.verticalCenter
-                            left: parent.left
-                            right: parent.right
-                        }
-
-                        color: "white"
-                        height: 1
-                    }
+                Rectangle {
+                    color: "#824524"
+                    implicitHeight: 4
                 }
             }
 
             sourceComponent: modelData.isSeparator ? separator : item
             Layout.fillHeight: true
+            Layout.fillWidth: true
         }
     }
 }

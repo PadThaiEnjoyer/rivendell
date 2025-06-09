@@ -30,6 +30,12 @@ MouseArea {
         }
     }
 
+    Rectangle {
+        anchors.fill: parent
+        visible: root.containsMouse || childrenRevealer.expanded
+
+        color: "#824524"
+    }
     ColumnLayout {
         id: row
         anchors.fill: parent
@@ -108,15 +114,5 @@ MouseArea {
                 }
             }
         }
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        visible: root.containsMouse || childrenRevealer.expanded
-
-        color: "red"
-        border.width: 1
-        border.color: "white"
-        radius: 5
     }
 }

@@ -6,6 +6,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.SystemTray
 import ".."
+import "../.."
 import "../../components"
 
 Rectangle {
@@ -38,82 +39,100 @@ Rectangle {
                 Layout.fillHeight: true
                 implicitWidth: height
 
-                ClickableIcon {
-                    id: mouseArea
+                Image {
                     anchors {
                         top: parent.top
                         bottom: parent.bottom
                         horizontalCenter: parent.horizontalCenter
                     }
                     width: height
+                    source: item.modelData.icon
+                    scale: item.targetMenuOpen ? 0.8 : 1
+                    MouseArea {
+                        id: mouseArea
 
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                        anchors.fill: parent
 
-                    image: item.modelData.icon
-                    showPressed: item.targetMenuOpen || (pressedButtons & ~Qt.RightButton)
-                    fillWindowWidth: true
-                    extraVerticalMargin: row.spacing / 2
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
 
-                    onClicked: event => {
-                        event.accepted = true;
+                        // showPressed: item.targetMenuOpen || (pressedButtons & ~Qt.RightButton)
+                        // fillWindowWidth: true
+                        // extraVerticalMargin: row.spacing / 2
 
-                        if (event.button == Qt.LeftButton) {
-                            item.modelData.activate();
-                        } else if (event.button == Qt.MiddleButton) {
-                            item.modelData.secondaryActivate();
+                        onClicked: event => {
+                            event.accepted = true;
+
+                            if (event.button == Qt.LeftButton) {
+                                item.modelData.activate();
+                            } else if (event.button == Qt.MiddleButton) {
+                                item.modelData.secondaryActivate();
+                            }
                         }
-                    }
 
-                    onPressed: event => {
-                        if (event.button == Qt.RightButton && item.modelData.hasMenu) {
-                            item.targetMenuOpen = !item.targetMenuOpen;
+                        onPressed: event => {
+                            if (event.button == Qt.RightButton && item.modelData.hasMenu) {
+                                item.targetMenuOpen = !item.targetMenuOpen;
+                            }
                         }
-                    }
 
-                    onWheel: event => {
-                        event.accepted = true;
-                        const points = event.angleDelta.y / 120;
-                        item.modelData.scroll(points, false);
-                    }
-
-                    property var tooltip: TooltipItem {
-                        tooltip: root.bar.tooltip
-                        owner: mouseArea
-
-                        show: mouseArea.containsMouse
-
-                        Text {
-                            id: tooltipText
-                            text: item.modelData.tooltipTitle != "" ? item.modelData.tooltipTitle : item.modelData.id
-                            color: "white"
+                        onWheel: event => {
+                            event.accepted = true;
+                            const points = event.angleDelta.y / 120;
+                            item.modelData.scroll(points, false);
                         }
-                    }
 
-                    property var rightclickMenu: TooltipItem {
-                        id: rightclickMenu
-                        tooltip: root.bar.tooltip
-                        owner: mouseArea
+                        // property var tooltip: TooltipItem {
+                        //     tooltip: root.bar.tooltip
+                        //     owner: mouseArea
+                        //
+                        //     show: mouseArea.containsMouse
+                        //
+                        //     Text {
+                        //         id: tooltipText
+                        //         text: item.modelData.tooltipTitle != "" ? item.modelData.tooltipTitle : item.modelData.id
+                        //         color: "white"
+                        //     }
+                        // }
 
-                        isMenu: true
-                        show: item.targetMenuOpen
-                        animateSize: !(menuContentLoader?.item?.animating ?? false)
+                        LazyLoader {
+                            active: item.targetMenuOpen
 
-                        onClose: item.targetMenuOpen = false
+                            PopupWindow {
+                                id: rightclickMenu
+                                anchor.window: root.bar
+                                visible: true
 
-                        Loader {
-                            id: menuContentLoader
-                            active: item.targetMenuOpen || rightclickMenu.visible || mouseArea.containsMouse
+                                Component.onCompleted: () => {
+                                    root.bar.focusable = true;
+                                    const pos = mouseArea.mapToGlobal(mouseArea.x, mouseArea.y);
+                                    anchor.rect.x = pos.x;
+                                    anchor.rect.y = pos.y + mouseArea.height;
+                                }
+                                Connections {
+                                    target: item
+                                    function onTargetMenuOpenChanged() {
+                                        root.bar.focusable = false;
+                                    }
+                                }
+                                contentItem {
+                                    focus: true
+                                    Keys.onEscapePressed: item.targetMenuOpen = false
+                                }
 
-                            sourceComponent: Rectangle {
-                                x: 100
-                                y: 100
-                                width: 100
-                                height: 100
-                                color: "red"
-                                //MenuView {
-                                //    menu: item.modelData.menu
-                                //    onClose: item.targetMenuOpen = false
-                                //}
+                                implicitWidth: Math.max(1, menuView.implicitWidth)
+                                implicitHeight: Math.max(1, menuView.implicitHeight)
+                                color: "transparent"
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    color: "#9B5B36"
+                                    MenuView {
+                                        id: menuView
+                                        anchors.fill: parent
+                                        menu: item.modelData.menu
+                                        onClose: item.targetMenuOpen = false
+                                    }
+                                }
                             }
                         }
                     }

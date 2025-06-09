@@ -6,7 +6,7 @@ Rectangle {
     implicitHeight: 18
     implicitWidth: 18
     radius: width / 2
-    color: "red"
+    color: checkState == Qt.Checked ? "#C5E3EE" : "#90ACAD"
 
     Rectangle {
         x: parent.width * 0.25

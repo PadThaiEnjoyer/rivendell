@@ -7,7 +7,7 @@ Rectangle {
     implicitHeight: 18
     implicitWidth: 18
     radius: 3
-    color: "blue"
+    color: checkState == Qt.Checked ? "#C5E3EE" : "#90ACAD"
 
     Shape {
         visible: checkState == Qt.Checked
