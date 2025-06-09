@@ -7,7 +7,7 @@ import Quickshell.Wayland
 import QtQuick
 import "." as Lock
 
-Scope {
+Singleton {
     IpcHandler {
         target: "lockscreen"
 
