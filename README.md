@@ -46,7 +46,15 @@ hyprpm enable imgborders
 
 # Setup
 
-Clone the dotfiles and launch Hyprland. Unless your name is also zac, you'll probably need to go through all the config files and change `/home/zac/thing` to `/home/yourhome/thing`.
+Install the dependencies above.
+
+Clone these dotfiles.
+
+Go through all the config files and change `/home/zac/thing` to `/home/yourhome/thing`.
+
+Do `chsh -s /usr/bin/zsh $(whoami)`
+
+Reboot.
 
 # Attributions
 
