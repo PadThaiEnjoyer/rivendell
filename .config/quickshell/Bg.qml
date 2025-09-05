@@ -17,16 +17,12 @@ PanelWindow {
         bottom: true
         right: true
     }
-    Item {
-        id: root
+    Image {
+        id: bg
         anchors.fill: parent
-        Image {
-            id: bg
-            anchors.fill: parent
-            fillMode: Image.Stretch
-            source: `/home/rence/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
-            smooth: false
-        }
+        fillMode: Image.PreserveAspectCrop
+        source: `/home/zac/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
+        smooth: false
     }
     MultiEffect {
         source: bg
