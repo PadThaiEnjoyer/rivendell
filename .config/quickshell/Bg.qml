@@ -8,6 +8,7 @@ PanelWindow {
     property var modelData
     screen: modelData
 
+    exclusionMode: ExclusionMode.Ignore
     aboveWindows: false
     color: "transparent"
     anchors {
@@ -16,13 +17,16 @@ PanelWindow {
         bottom: true
         right: true
     }
-
-    Image {
-        id: bg
+    Item {
+        id: root
         anchors.fill: parent
-        fillMode: Image.PreserveAspectCrop
-        source: `/home/zac/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
-        smooth: false
+        Image {
+            id: bg
+            anchors.fill: parent
+            fillMode: Image.Stretch
+            source: `/home/rence/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
+            smooth: false
+        }
     }
     MultiEffect {
         source: bg
