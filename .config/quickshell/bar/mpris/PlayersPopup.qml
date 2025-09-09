@@ -191,17 +191,28 @@ PopupWindow {
                                     anchors.margins: 0
                                     source: {
                                         // So janky xD
+                                        const identity = modelData.identity.toLowerCase();
+
+                                        if (identity.includes("chrome") || identity.includes("chromium")) {
+                                            return Quickshell.iconPath("google-chrome") || Quickshell.iconPath("chromium");
+                                        }
+                                        if (identity.includes("firefox")) {
+                                            return Quickshell.iconPath("firefox");
+                                        }
+                                        if (identity.includes("spotify")) {
+                                            return Quickshell.iconPath("spotify");
+                                        }
                                         if (modelData.identity == "Brave") {
                                             return "/opt/brave-bin/product_logo_64.png";
                                         }
-                                        if (modelData.identity.startsWith("MPD")) {
-                                            return "/home/zac/assets/mpd.png";
-                                        }
                                         const entry = DesktopEntries.byId(modelData.desktopEntry);
-                                        return Quickshell.iconPath(entry?.icon);
+                                        if (entry && entry.icon) {
+                                            return Quickshell.iconPath(entry.icon);
+                                        }
+
+                                        return "/home/zac/assets/mpd.png";
                                     }
                                     smooth: false
-
                                     sourceSize.width: 50
                                     sourceSize.height: 50
                                     cache: false

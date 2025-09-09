@@ -8,6 +8,7 @@ PanelWindow {
     property var modelData
     screen: modelData
 
+    exclusionMode: ExclusionMode.Ignore
     aboveWindows: false
     color: "transparent"
     anchors {
@@ -16,7 +17,6 @@ PanelWindow {
         bottom: true
         right: true
     }
-
     Image {
         id: bg
         anchors.fill: parent
