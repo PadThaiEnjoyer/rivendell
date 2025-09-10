@@ -10,10 +10,7 @@ import "." as Lock
 
 Rectangle {
     id: root
-    required property ShellScreen screen
     required property Lock.Context context
-
-    visible: screencopy.hasContent
 
     color: "black"
 
@@ -51,11 +48,11 @@ Rectangle {
             }
         }
 
-        ScreencopyView {
+        Image {
             id: screencopy
             anchors.centerIn: parent
-            captureSource: root.screen
-            height: width * (16 / 9) // Width is animated below
+            source: "/tmp/lock_screencopy.jpeg"
+            height: width * (9 / 16) // Width is animated below
         }
 
         Image {

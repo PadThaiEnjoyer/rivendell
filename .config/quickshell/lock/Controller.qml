@@ -8,11 +8,17 @@ import QtQuick
 import "." as Lock
 
 Singleton {
+    Process {
+        id: screencopyCmd
+        running: false
+        command: ["grim", "-s", "0.5", "-t", "jpeg", "/tmp/lock_screencopy.jpeg"]
+        onExited: lock.locked = true
+    }
     IpcHandler {
         target: "lockscreen"
 
         function lock(): void {
-            lock.locked = true;
+            screencopyCmd.running = true;
         }
     }
 
@@ -25,7 +31,6 @@ Singleton {
             color: "transparent"
             Lock.Surface {
                 anchors.fill: parent
-                screen: lockSurface.screen
                 context: lockContext
             }
         }
