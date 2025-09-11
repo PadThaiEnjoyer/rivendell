@@ -34,7 +34,7 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             height: root.isLaptop ? root.percentage * parent.height : parent.height
-            color: root.isLow ? "red" : "#EEA939"
+            color: root.isLaptop ? (root.isLow ? "red" : "#EEA939") : "#EEA939"
         }
         visible: false
     }
