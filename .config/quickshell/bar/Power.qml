@@ -13,7 +13,7 @@ Item {
     readonly property bool isPluggedIn: isCharging || chargeState == UPowerDeviceState.PendingCharge
     readonly property real percentage: UPower.displayDevice.percentage
     readonly property bool isLow: percentage <= 0.20
-
+    readonly property bool isLaptop: UPowerDevice.isLaptopBattery
     width: 32
     height: 32
 
@@ -33,8 +33,8 @@ Item {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            height: root.percentage * parent.height
-            color: root.isLow ? "red" : "#EEA939"
+            height: root.isLaptop ? root.percentage * parent.height : parent.height
+            color: root.isLaptop ? (root.isLow ? "red" : "#EEA939") : "#EEA939"
         }
         visible: false
     }
