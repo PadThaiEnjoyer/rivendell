@@ -9,6 +9,7 @@ import "." as Launcher
 Singleton {
     id: root
     property bool isOpen: false
+    property var lastUsedTimes: ({})
 
     IpcHandler {
         target: "launcher"

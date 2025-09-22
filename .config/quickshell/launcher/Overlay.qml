@@ -95,10 +95,12 @@ PanelWindow {
                 clip: true
                 cacheBuffer: 0 // works around QTBUG-131106
                 //reuseItems: true
+
                 model: ScriptModel {
                     values: DesktopEntries.applications.values.map(object => {
                         const stxt = search.text.toLowerCase();
                         const ntxt = object.name.toLowerCase();
+
                         let si = 0;
                         let ni = 0;
 
@@ -144,6 +146,14 @@ PanelWindow {
                             matches: matches
                         };
                     }).filter(entry => entry !== null).sort((a, b) => {
+                        if (!search.text) {
+                            if (controller.lastUsedTimes[a.object.id])
+                                print(controller.lastUsedTimes[a.object.id]);
+                            let aDate = controller.lastUsedTimes[a.object.id] ?? new Date(0);
+                            let bDate = controller.lastUsedTimes[b.object.id] ?? new Date(0);
+                            return bDate - aDate;
+                        }
+
                         let ai = 0;
                         let bi = 0;
                         let s = 0;
@@ -250,6 +260,7 @@ PanelWindow {
                     implicitWidth: ListView.view.width
 
                     onClicked: {
+                        controller.lastUsedTimes[modelData.id] = new Date();
                         modelData.execute();
                         root.controller.isOpen = false;
                     }
