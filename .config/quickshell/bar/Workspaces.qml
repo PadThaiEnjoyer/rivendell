@@ -86,7 +86,7 @@ MouseArea {
                 Image {
                     anchors.fill: parent
                     smooth: false
-                    source: "/home/zac/assets/workspace.png"
+                    source: "/home/tudor/assets/workspace.png"
                 }
                 MultiEffect {
                     source: fill

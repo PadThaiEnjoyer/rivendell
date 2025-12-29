@@ -51,7 +51,7 @@ Install the dependencies above.
 
 Clone these dotfiles.
 
-Go through all the config files and change `/home/zac/thing` to `/home/yourhome/thing`.
+Go through all the config files and change `/home/tudor/thing` to `/home/yourhome/thing`.
 
 Do `chsh -s /usr/bin/zsh $(whoami)`
 

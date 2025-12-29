@@ -14,7 +14,7 @@ MouseArea {
 
     Image {
         anchors.fill: parent
-        source: `/home/zac/assets/${Globals.isDarkTheme ? "sun" : "moon"}.png`
+        source: `/home/tudor/assets/${Globals.isDarkTheme ? "sun" : "moon"}.png`
         smooth: false
 
         scale: root.containsMouse ? 0.9 : 1

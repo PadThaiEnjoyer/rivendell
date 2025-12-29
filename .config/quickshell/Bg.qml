@@ -21,7 +21,7 @@ PanelWindow {
         id: bg
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        source: `/home/zac/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
+        source: `/home/tudor/assets/${Globals.isDarkTheme ? "darkbg" : "bg"}.png`
         smooth: false
     }
     MultiEffect {

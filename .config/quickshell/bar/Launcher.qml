@@ -16,7 +16,7 @@ MouseArea {
     Image {
         id: img
         anchors.fill: parent
-        source: "/home/zac/assets/chi-ro.png"
+        source: "/home/tudor/assets/chi-ro.png"
         smooth: false
         scale: Launcher.Controller.isOpen ? 0.8 : 1
         Behavior on scale {

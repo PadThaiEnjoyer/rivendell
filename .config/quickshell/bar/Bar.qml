@@ -74,7 +74,7 @@ PanelWindow {
                 height: 4 * 6
                 anchors.top: parent.bottom
                 anchors.left: parent.left
-                source: "/home/zac/assets/bar-decor.png"
+                source: "/home/tudor/assets/bar-decor.png"
                 smooth: false
             }
 
@@ -125,7 +125,7 @@ PanelWindow {
                 height: 4 * 6
                 anchors.top: parent.bottom
                 anchors.right: parent.right
-                source: "/home/zac/assets/bar-decor.png"
+                source: "/home/tudor/assets/bar-decor.png"
                 smooth: false
                 mirror: true
             }
@@ -155,6 +155,10 @@ PanelWindow {
                 }
 
                 Theme {}
+		
+		Item { width: 0.1}
+		
+		BatteryText {}
 
                 Power {
                     id: power

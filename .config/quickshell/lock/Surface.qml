@@ -17,7 +17,7 @@ Rectangle {
     Image {
         id: chest
         anchors.centerIn: parent
-        source: "/home/zac/assets/chest.png"
+        source: "/home/tudor/assets/chest.png"
         sourceClipRect: Qt.rect(32, 0, 32, 32)
         smooth: false
         height: width
@@ -61,7 +61,7 @@ Rectangle {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: parent.width / 2
-            source: "/home/zac/assets/chest.png"
+            source: "/home/tudor/assets/chest.png"
             sourceClipRect: Qt.rect(32, 16, 32, 16)
             smooth: false
             visible: false

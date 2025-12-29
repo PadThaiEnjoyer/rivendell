@@ -25,11 +25,32 @@ Singleton {
         command: ["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", `"Adwaita${root.isDarkTheme ? "-dark" : ""}"`]
     }
     onIsDarkThemeChanged: () => {
-        kittenThemeProc.command = ["kitten", "theme", "--reload-in=all", `Gruvbox ${root.isDarkTheme ? "Dark" : "Light"} Soft`];
-        kittenThemeProc.running = true;
+        // kittenThemeProc.command = ["kitten", "theme", "--reload-in=all", `Gruvbox ${root.isDarkTheme ? "Dark" : "Light"} Soft`];
+        // kittenThemeProc.running = true;
         gtk4ThemeProc.command = ["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", `"prefer-${root.isDarkTheme ? "dark" : "light"}"`];
         gtk4ThemeProc.running = true;
         gtk3ThemeProc.command = ["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", `"Adwaita${root.isDarkTheme ? "-dark" : ""}"`];
         gtk3ThemeProc.running = true;
     }
+    
+    function sh(cmd) {
+        let p = Qt.createQmlObject('import Quickshell.Io; Process {}', root);
+        p.command = ["sh", "-c", cmd];
+        p.running = true;
+    }
+
+    property string powerMode: "balanced"
+
+// Add a timer to update the mode every few seconds
+    Timer {
+        interval: 2000
+        running: true
+        repeat: true
+        onTriggered: {
+            Globals.sh("powerprofilesctl get", (output) => {
+                Globals.powerMode = output.trim();
+            });
+        }
+    }
+
 }

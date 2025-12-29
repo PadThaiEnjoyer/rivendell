@@ -118,7 +118,7 @@ PopupWindow {
             Image {
                 scale: 10
                 anchors.fill: parent
-                source: "/home/zac/assets/wood.png"
+                source: "/home/tudor/assets/wood.png"
                 smooth: false
                 fillMode: Image.Tile
                 opacity: 0.4
@@ -210,7 +210,7 @@ PopupWindow {
                                             return Quickshell.iconPath(entry.icon);
                                         }
 
-                                        return "/home/zac/assets/mpd.png";
+                                        return "/home/tudor/assets/mpd.png";
                                     }
                                     smooth: false
                                     sourceSize.width: 50
@@ -358,11 +358,11 @@ PopupWindow {
                         image: {
                             switch (MprisController.loopState) {
                             case MprisLoopState.None:
-                                return "/home/zac/assets/repeat-off.png";
+                                return "/home/tudor/assets/repeat-off.png";
                             case MprisLoopState.Playlist:
-                                return "/home/zac/assets/repeat.png";
+                                return "/home/tudor/assets/repeat.png";
                             case MprisLoopState.Track:
-                                return "/home/zac/assets/repeat-once.png";
+                                return "/home/tudor/assets/repeat-once.png";
                             }
                         }
                         onClicked: {
@@ -388,7 +388,7 @@ PopupWindow {
                         implicitWidth: 32
                         implicitHeight: 32
                         enabled: MprisController.canGoPrevious
-                        image: "/home/zac/assets/fastforward.png"
+                        image: "/home/tudor/assets/fastforward.png"
                         mirror: true
                         onClicked: MprisController.previous()
                     }
@@ -397,7 +397,7 @@ PopupWindow {
                         implicitWidth: 42
                         implicitHeight: 42
                         enabled: MprisController.canTogglePlaying
-                        image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
+                        image: `/home/tudor/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
                         onClicked: MprisController.togglePlaying()
                     }
 
@@ -407,7 +407,7 @@ PopupWindow {
                         implicitWidth: 32
                         implicitHeight: 32
                         enabled: MprisController.canGoNext
-                        image: "/home/zac/assets/fastforward.png"
+                        image: "/home/tudor/assets/fastforward.png"
                         onClicked: MprisController.next()
                     }
 
@@ -417,7 +417,7 @@ PopupWindow {
                         implicitWidth: 24
                         implicitHeight: 24
                         enabled: MprisController.shuffleSupported
-                        image: `/home/zac/assets/${MprisController.hasShuffle ? "shuffle" : "noshuffle"}.png`
+                        image: `/home/tudor/assets/${MprisController.hasShuffle ? "shuffle" : "noshuffle"}.png`
                         onClicked: MprisController.setShuffle(!MprisController.hasShuffle)
                     }
                 }
@@ -511,7 +511,7 @@ PopupWindow {
         }
     }
     Image {
-        source: "/home/zac/assets/rope-tie.png"
+        source: "/home/tudor/assets/rope-tie.png"
         smooth: false
         width: 32
         height: 32
@@ -519,7 +519,7 @@ PopupWindow {
         y: wrapper.y - height / 2
     }
     Image {
-        source: "/home/zac/assets/rope-tie.png"
+        source: "/home/tudor/assets/rope-tie.png"
         smooth: false
         width: 32
         height: 32

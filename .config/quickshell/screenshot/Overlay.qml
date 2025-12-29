@@ -192,7 +192,7 @@ PanelWindow {
     component RopeTie: Image {
         width: 48
         height: 48
-        source: "/home/zac/assets/rope-tie.png"
+        source: "/home/tudor/assets/rope-tie.png"
         smooth: false
     }
 }

@@ -52,7 +52,7 @@ MouseArea {
                 acceptedButtons: Qt.LeftButton
                 implicitWidth: 20
                 implicitHeight: 20
-                image: "/home/zac/assets/fastforward.png"
+                image: "/home/tudor/assets/fastforward.png"
                 mirror: true
                 hoverEnabled: true
                 enabled: MprisController.canGoPrevious
@@ -71,7 +71,7 @@ MouseArea {
                 implicitHeight: 26
                 Layout.leftMargin: -4
                 Layout.rightMargin: -4
-                image: `/home/zac/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
+                image: `/home/tudor/assets/${MprisController.isPlaying ? "pause" : "play"}.png`
                 hoverEnabled: true
                 enabled: MprisController.canTogglePlaying
                 onClicked: MprisController.togglePlaying()
@@ -81,7 +81,7 @@ MouseArea {
                 acceptedButtons: Qt.LeftButton
                 implicitWidth: 20
                 implicitHeight: 20
-                image: "/home/zac/assets/fastforward.png"
+                image: "/home/tudor/assets/fastforward.png"
                 hoverEnabled: true
                 enabled: MprisController.canGoNext
                 onClicked: MprisController.next()

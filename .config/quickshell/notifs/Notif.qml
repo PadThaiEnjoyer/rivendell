@@ -109,7 +109,7 @@ Item {
     }
     Image {
         id: knight
-        source: "/home/zac/assets/knight.png"
+        source: "/home/tudor/assets/knight.png"
         x: width
         width: sourceSize.width * 10
         height: sourceSize.height * 10

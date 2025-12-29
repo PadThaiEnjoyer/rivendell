@@ -30,7 +30,7 @@ MouseArea {
 
     Image {
         anchors.fill: parent
-        source: `/home/zac/assets/${root.node.audio.muted ? "noaudio" : "audio"}.png`
+        source: `/home/tudor/assets/${root.node.audio.muted ? "noaudio" : "audio"}.png`
         smooth: false
 
         scale: popupLoader.active ? 0.9 : 1

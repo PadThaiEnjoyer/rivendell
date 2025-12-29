@@ -25,7 +25,7 @@ Item {
             id: trumpetTop
             Layout.fillWidth: true
             Layout.preferredHeight: width * (sourceSize.height / sourceSize.width)
-            source: "/home/zac/assets/trumpet-top.png"
+            source: "/home/tudor/assets/trumpet-top.png"
             smooth: false
         }
 
