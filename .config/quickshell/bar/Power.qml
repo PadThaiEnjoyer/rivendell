@@ -24,30 +24,21 @@ MouseArea {
     height: 32
 
     onClicked: {
-        console.log("Button clicked!")
-        
-        // Cycle through power profiles using shell logic [cite: 25]
-        Globals.sh("
-            CURRENT=$(powerprofilesctl get);
-            if [ \"$CURRENT\" = \"performance\" ]; then
-                powerprofilesctl set balanced;
-            elif [ \"$CURRENT\" = \"balanced\" ]; then
-                powerprofilesctl set power-saver;
-            else
-                powerprofilesctl set performance;
-            fi
-            
-            notify-send 'Power Mode' \"Switched to: $(powerprofilesctl get)\" -i preferences-system-power
-        ")
-
+        // 1. Logic to predict the next state in QML immediately
+        let nextMode = "";
         if (Globals.powerMode === "performance") {
-            Globals.powerMode = "balanced";
+            nextMode = "balanced";
         } else if (Globals.powerMode === "balanced") {
-            Globals.powerMode = "power-saver";
+            nextMode = "power-saver";
         } else {
-            Globals.powerMode = "performance";
+            nextMode = "performance";
         }
 
+        // 2. Update the UI variable right now
+        Globals.powerMode = nextMode;
+
+        // 3. Send the command to the system in the background
+        Globals.sh("powerprofilesctl set " + nextMode + " && notify-send 'Power Mode' 'Switched to: " + nextMode + "' -i preferences-system-power");
     }
 
     // Scale animation matching Theme.qml
@@ -120,7 +111,7 @@ MouseArea {
 
             Text {
                 anchors.centerIn: parent
-                text: Globals.powerMode.toUpperCase()
+                text: (Globals.powerMode || "loading").toUpperCase()
                 color: "white"
                 font.pixelSize: 11
                 font.bold: true
